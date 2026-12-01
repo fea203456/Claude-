@@ -29,7 +29,7 @@ import { figurine } from '../lib/notation'
 import { categoryById, lessonById } from '../data'
 import { resolveLine } from '../lib/lines'
 import { useProgress } from '../lib/progress'
-import { href, navigate } from '../lib/router'
+import { href, navigate, openSandbox } from '../lib/router'
 import type { Lesson, ResolvedLine, ResolvedStep } from '../types'
 
 type Mode = 'study' | 'drill'
@@ -326,12 +326,13 @@ function StudyMode({
           </button>
           <MoveList steps={steps} ply={ply} onSelect={go} />
         </div>
-        <a
-          href={href({ name: 'sandbox', fen })}
+        <button
+          type="button"
+          onClick={() => openSandbox(fen)}
           className="inline-flex items-center justify-center gap-1.5 rounded-md bg-panel-2 px-3 py-2 text-sm text-muted transition hover:text-fg"
         >
           <ExternalLink size={14} /> Анализировать позицию на свободной доске
-        </a>
+        </button>
       </aside>
     </>
   )
