@@ -26,7 +26,7 @@ export default function App() {
           <Sidebar route={route} />
         </aside>
         <div className="min-w-0 flex-1">
-          <div className="sticky top-0 z-40 flex items-center gap-3 border-b border-line bg-panel/95 px-4 py-2.5 backdrop-blur lg:hidden">
+          <div className="mobile-header z-40 flex h-12 items-center gap-3 border-b border-line bg-panel px-4 lg:hidden">
             <button type="button" onClick={() => setDrawer(true)} className="rounded p-1.5 hover:bg-white/10" aria-label="Открыть меню">
               <Menu size={20} />
             </button>

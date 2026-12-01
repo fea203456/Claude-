@@ -98,8 +98,10 @@ export function SandboxPage({ initialFen }: { initialFen?: string }) {
         <p className="mt-1 text-muted">Двигайте фигуры за обе стороны, проверяйте варианты, загружайте позиции по FEN.</p>
       </header>
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className="mx-auto w-full min-w-0 max-w-[min(100%,calc(100vh-190px))] lg:mx-0">
+        <div className="mobile-sticky-board z-30 -mx-4 min-w-0 bg-bg px-4 pt-2 pb-2 sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:bg-transparent lg:p-0">
+          <div className="mx-auto w-full max-w-[min(100%,46svh)] lg:mx-0 lg:max-w-[min(100%,calc(100vh-150px))]">
           <Board id="sandbox-board" fen={fen} orientation={orientation} lastMove={last} movable="both" onMove={onMove} />
+          </div>
         </div>
         <aside className="flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-panel p-3">
           <div className="rounded-md bg-bg/60 px-3 py-2 text-center font-semibold">{status}</div>

@@ -38,7 +38,13 @@ export function MoveList({
   const activeRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    activeRef.current?.scrollIntoView({ block: 'nearest' })
+    // Прокручиваем только сам список ходов, а не всю страницу (иначе на телефоне доска уезжает).
+    const el = activeRef.current
+    const box = el?.closest<HTMLElement>('[data-scroll]')
+    if (!el || !box || box.scrollHeight <= box.clientHeight) return
+    const top = el.offsetTop - box.offsetTop
+    if (top < box.scrollTop) box.scrollTop = top - 4
+    else if (top + el.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = top + el.offsetHeight - box.clientHeight + 4
   }, [ply])
 
   const cell = (entry?: { step: ResolvedStep; index: number }) => {

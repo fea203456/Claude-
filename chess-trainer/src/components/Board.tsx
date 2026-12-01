@@ -128,6 +128,8 @@ export function Board({
           position: fen,
           boardOrientation: orientation,
           squareStyles,
+          // Доска всегда квадратная: иначе на узких экранах между рядами появляются щели.
+          boardStyle: { height: 'auto', aspectRatio: '1 / 1', gridTemplateRows: 'repeat(8, minmax(0, 1fr))' },
           arrows: boardArrows,
           allowDrawingArrows: true,
           clearArrowsOnPositionChange: true,

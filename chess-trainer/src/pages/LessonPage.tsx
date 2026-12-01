@@ -183,7 +183,12 @@ function PanelTop({ resolved, mode, setMode }: { resolved: ResolvedLine; mode: M
 }
 
 function BoardColumn({ children }: { children: ReactNode }) {
-  return <div className="mx-auto w-full max-w-[min(100%,calc(100vh-190px))] min-w-0 lg:mx-0 lg:max-w-[min(100%,calc(100vh-150px))]">{children}</div>
+  // На телефоне доска «прилипает» под шапкой и всегда видна, пока листаешь комментарии.
+  return (
+    <div className="mobile-sticky-board z-30 -mx-4 min-w-0 bg-bg px-4 pt-2 pb-2 shadow-[0_8px_12px_-8px_rgba(0,0,0,0.6)] sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+      <div className="mx-auto w-full max-w-[min(100%,46svh)] lg:mx-0 lg:max-w-[min(100%,calc(100vh-150px))]">{children}</div>
+    </div>
+  )
 }
 
 function IconButton({
@@ -306,7 +311,7 @@ function StudyMode({
 
       <aside className="flex min-w-0 flex-col gap-3 rounded-lg border border-line bg-panel p-3 lg:max-h-[calc(100vh-150px)]">
         {children}
-        <div className="rounded-md border border-line bg-bg/60 p-3">
+        <div className="order-first rounded-md border border-line bg-bg/60 p-3 lg:order-none">
           <div className="mb-1 flex items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-white/40">
             <span className={step ? 'text-sm normal-case tracking-normal text-fg/80' : ''}>{step ? stepLabel(step) : 'Стартовая позиция'}</span>
             <span className="normal-case tracking-normal">
@@ -316,7 +321,7 @@ function StudyMode({
           <p className="min-h-[3.5rem] text-[15px] leading-relaxed text-fg">{step ? step.comment : resolved.intro}</p>
           {status && <p className="mt-2 text-sm font-semibold text-accent-strong">{status}</p>}
         </div>
-        <div className="min-h-[8rem] flex-1 overflow-y-auto rounded-md bg-bg/40 p-1.5">
+        <div data-scroll className="max-h-64 min-h-[8rem] flex-1 overflow-y-auto rounded-md bg-bg/40 p-1.5 lg:max-h-none">
           <button
             type="button"
             onClick={() => go(0)}
@@ -503,7 +508,7 @@ function DrillMode({
           <Stat label="Подсказки" value={hints} />
         </div>
 
-        <div className={`rounded-md border p-3 ${fbStyle[shown.kind]}`}>
+        <div className={`order-first rounded-md border p-3 lg:order-none ${fbStyle[shown.kind]}`}>
           <div className="mb-1 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider">
             {shown.kind === 'ok' && <><ThumbsUp size={14} className="text-accent" /> <span className="text-accent">Правильно</span></>}
             {shown.kind === 'error' && <><ThumbsDown size={14} className="text-danger" /> <span className="text-danger">Не тот ход</span></>}
@@ -559,7 +564,7 @@ function DrillMode({
           </div>
         )}
 
-        <div className="min-h-[6rem] flex-1 overflow-y-auto rounded-md bg-bg/40 p-1.5">
+        <div data-scroll className="max-h-64 min-h-[6rem] flex-1 overflow-y-auto rounded-md bg-bg/40 p-1.5 lg:max-h-none">
           <MoveList steps={steps} ply={ply} visible={ply} />
         </div>
       </aside>

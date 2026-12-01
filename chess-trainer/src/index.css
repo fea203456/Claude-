@@ -40,3 +40,15 @@ body {
   scrollbar-width: thin;
   scrollbar-color: #4a4845 transparent;
 }
+
+/* Телефон и планшет: шапка и доска закреплены сверху. */
+.mobile-header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+}
+@media (max-width: 1023.98px) {
+  .mobile-sticky-board {
+    position: sticky;
+    top: calc(3rem + env(safe-area-inset-top, 0px));
+  }
+}
