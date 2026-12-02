@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Library,
   Brain,
   Castle,
   Crown,
@@ -18,4 +19,5 @@ export const categoryIcon: Record<CategoryId, LucideIcon> = {
   tactics: Swords,
   endgame: Brain,
   strategy: BookOpen,
+  encyclopedia: Library,
 }

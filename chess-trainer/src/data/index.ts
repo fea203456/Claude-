@@ -1,5 +1,6 @@
 import type { CategoryId, Lesson } from '../types'
 import { blackOpenings } from './blackOpenings'
+import { encyclopediaLessons } from './encyclopedia'
 import { endgames } from './endgames'
 import { gambits } from './gambits'
 import { strategy } from './strategy'
@@ -20,8 +21,18 @@ export const lessons: Lesson[] = [
   ...strategy,
 ]
 
-export const lessonById: Record<string, Lesson> = Object.fromEntries(lessons.map((l) => [l.id, l]))
+/** Вся база вместе с энциклопедией дебютов (≈3900 вариантов из каталога Lichess). */
+export const allLessons: Lesson[] = [...lessons, ...encyclopediaLessons]
+
+export const lessonById: Record<string, Lesson> = Object.fromEntries(allLessons.map((l) => [l.id, l]))
+
+const byCategory = new Map<CategoryId, Lesson[]>()
+for (const l of allLessons) {
+  const list = byCategory.get(l.category)
+  if (list) list.push(l)
+  else byCategory.set(l.category, [l])
+}
 
 export function lessonsByCategory(id: CategoryId): Lesson[] {
-  return lessons.filter((l) => l.category === id)
+  return byCategory.get(id) ?? []
 }

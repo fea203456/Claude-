@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react'
 import { ProgressBar } from '../components/Badges'
 import { categoryIcon } from '../components/icons'
 import { LessonCard } from '../components/LessonCard'
+import { EncyclopediaPage } from './EncyclopediaPage'
 import { categoryById, lessonsByCategory } from '../data'
 import { useProgress } from '../lib/progress'
 import { href } from '../lib/router'
@@ -11,6 +12,7 @@ const order: Record<Difficulty, number> = { beginner: 0, intermediate: 1, advanc
 
 export function CategoryPage({ id }: { id: string }) {
   const { studied } = useProgress()
+  if (id === 'encyclopedia') return <EncyclopediaPage />
   const category = categoryById[id as CategoryId]
   if (!category) {
     return (

@@ -9,7 +9,8 @@
     "typecheck": "tsc -b",
     "build": "npm run validate && tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:encyclopedia": "tsx scripts/build-encyclopedia.ts"
   },
   "dependencies": {
     "chess.js": "^1.4.0",

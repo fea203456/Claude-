@@ -9,6 +9,7 @@ export type CategoryId =
   | 'tactics'
   | 'endgame'
   | 'strategy'
+  | 'encyclopedia'
 
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced'
 
@@ -77,6 +78,10 @@ export interface Lesson {
   title: string
   /** Код ECO или краткая подпись (например, «C50» или «Тактика»). */
   eco?: string
+  /** Оригинальное (английское) название — для записей энциклопедии. */
+  nameEn?: string
+  /** Запись сгенерирована из каталога дебютов, а не написана вручную. */
+  generated?: boolean
   summary: string
   side: Side
   difficulty: Difficulty

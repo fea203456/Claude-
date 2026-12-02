@@ -3,13 +3,15 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { ProgressBar, TagChip } from '../components/Badges'
 import { categoryIcon } from '../components/icons'
 import { LessonCard } from '../components/LessonCard'
-import { categories, categoryById, lessons, lessonsByCategory } from '../data'
+import { allLessons as lessons, categories, categoryById, lessonsByCategory } from '../data'
 import { difficultyLabel } from '../lib/labels'
 import { useProgress } from '../lib/progress'
 import { href } from '../lib/router'
 import type { CategoryId, Difficulty, Side, Tag } from '../types'
 
 type StatusFilter = 'all' | 'favorites' | 'studied' | 'unstudied'
+
+const PAGE = 60
 
 const allTags = [...new Set(lessons.flatMap((l) => l.tags))].sort((a, b) => a.localeCompare(b, 'ru')) as Tag[]
 
@@ -28,6 +30,13 @@ export function HomePage() {
   const [difficulty, setDifficulty] = useState<Difficulty | 'all'>('all')
   const [tags, setTags] = useState<Tag[]>([])
   const [status, setStatus] = useState<StatusFilter>('all')
+  const [limit, setLimit] = useState(PAGE)
+  const filterKey = `${query}|${category}|${side}|${difficulty}|${tags.join(',')}|${status}`
+  const [prevKey, setPrevKey] = useState(filterKey)
+  if (prevKey !== filterKey) {
+    setPrevKey(filterKey)
+    setLimit(PAGE)
+  }
 
   const results = useMemo(() => {
     const q = normalize(query.trim())
@@ -41,7 +50,7 @@ export function HomePage() {
       if (status === 'unstudied' && studied.has(l.id)) return false
       if (q) {
         const hay = normalize(
-          [l.title, l.eco ?? '', l.summary, categoryById[l.category].title, ...l.tags, ...l.lines.map((x) => x.name)].join(' '),
+          [l.title, l.nameEn ?? '', l.eco ?? '', l.summary, categoryById[l.category].title, ...l.tags, ...l.lines.map((x) => x.name)].join(' '),
         )
         if (!q.split(/\s+/).every((w) => hay.includes(w))) return false
       }
@@ -175,11 +184,21 @@ export function HomePage() {
       <div className="mb-3 text-sm text-muted">Найдено: {results.length}</div>
       {results.length ? (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {results.map((l) => (
+          {results.slice(0, limit).map((l) => (
             <LessonCard key={l.id} lesson={l} />
           ))}
         </div>
-      ) : (
+      ) : null}
+      {results.length > limit ? (
+        <button
+          type="button"
+          onClick={() => setLimit((n) => n + PAGE)}
+          className="mt-3 w-full rounded-lg border border-line bg-panel py-3 text-sm font-semibold text-muted hover:text-fg"
+        >
+          Показать еще ({results.length - limit})
+        </button>
+      ) : null}
+      {results.length ? null : (
         <div className="rounded-lg border border-dashed border-line p-10 text-center text-muted">
           Ничего не найдено. Попробуйте изменить запрос или сбросить фильтры.
         </div>

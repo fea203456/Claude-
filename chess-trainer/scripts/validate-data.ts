@@ -3,7 +3,7 @@
  * Запуск: npm run validate
  */
 import { Chess, validateFen } from 'chess.js'
-import { categories, lessons } from '../src/data'
+import { allLessons as lessons, categories } from '../src/data'
 import { parseArrow, resolveLine, startFenOf } from '../src/lib/lines'
 
 const errors: string[] = []
@@ -68,7 +68,7 @@ for (const lesson of lessons) {
       if (line.expect === 'checkmate' && !end.isCheckmate()) err(`${where}: ожидался мат в конце ветки`)
       if (line.expect === 'stalemate' && !end.isStalemate()) err(`${where}: ожидался пат в конце ветки`)
     }
-    if (last && !line.expect) {
+    if (last && !line.expect && !lesson.generated) {
       const end = new Chess(last.fenAfter)
       if (end.isCheckmate() || end.isStalemate()) err(`${where}: ветка заканчивается матом/патом — укажите expect`)
     }

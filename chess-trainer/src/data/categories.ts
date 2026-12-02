@@ -43,6 +43,13 @@ export const categories: Category[] = [
     short: 'Стратегия',
     description: 'Принципы, на которых держится вся игра: центр, развитие, рокировка, пешечная структура.',
   },
+  {
+    id: 'encyclopedia',
+    title: 'Энциклопедия дебютов',
+    short: 'Энциклопедия',
+    description:
+      'Полный каталог именованных дебютов, вариантов и гамбитов по классификации ECO (по данным Lichess). Каждый вариант можно проиграть на доске и отработать в тренировке.',
+  },
 ]
 
 export const categoryById = Object.fromEntries(categories.map((c) => [c.id, c])) as Record<

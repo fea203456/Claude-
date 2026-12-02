@@ -27,6 +27,7 @@ import { categoryIcon } from '../components/icons'
 import { MoveList } from '../components/MoveList'
 import { figurine } from '../lib/notation'
 import { categoryById, lessonById } from '../data'
+import { childrenOf, encyclopediaById, parentOf } from '../data/encyclopedia'
 import { resolveLine } from '../lib/lines'
 import { useProgress } from '../lib/progress'
 import { href, navigate, openSandbox } from '../lib/router'
@@ -79,6 +80,7 @@ function LessonHeader({ lesson }: { lesson: Lesson }) {
             {lesson.title}
             {lesson.eco && <span className="ml-3 align-middle text-base font-medium text-muted">{lesson.eco}</span>}
           </h1>
+          {lesson.nameEn && <div className="mt-1 text-sm text-white/40">{lesson.nameEn}</div>}
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
             <DifficultyBadge value={lesson.difficulty} />
             <SideBadge value={lesson.side} />
@@ -124,6 +126,29 @@ function stepLabel(step: ResolvedStep) {
 
 function Workspace({ resolved, mode, setMode }: { resolved: ResolvedLine; mode: Mode; setMode: (m: Mode) => void }) {
   const [orientation, setOrientation] = useState<'white' | 'black'>(resolved.side)
+  const [drillSide, setDrillSide] = useState<'white' | 'black'>(resolved.side)
+  const chooseSide = (s: 'white' | 'black') => {
+    setDrillSide(s)
+    setOrientation(s)
+  }
+  const sidePicker = (
+    <div className="flex items-center gap-2 text-sm">
+      <span className="text-[11px] font-semibold uppercase tracking-wider text-white/35">Играть за</span>
+      {(['white', 'black'] as const).map((s) => (
+        <button
+          key={s}
+          type="button"
+          onClick={() => chooseSide(s)}
+          className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 transition ${
+            drillSide === s ? 'bg-white/15 text-fg ring-1 ring-white/20' : 'bg-white/5 text-muted hover:text-fg'
+          }`}
+        >
+          <span className={`h-3 w-3 rounded-full ring-1 ${s === 'white' ? 'bg-[#f0f0f0] ring-white/40' : 'bg-[#1a1a1a] ring-white/30'}`} />
+          {s === 'white' ? 'белых' : 'черных'}
+        </button>
+      ))}
+    </div>
+  )
   return (
     <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_400px]">
       {mode === 'study' ? (
@@ -131,8 +156,14 @@ function Workspace({ resolved, mode, setMode }: { resolved: ResolvedLine; mode: 
           <PanelTop resolved={resolved} mode={mode} setMode={setMode} />
         </StudyMode>
       ) : (
-        <DrillMode resolved={resolved} orientation={orientation} onFlip={() => setOrientation((o) => (o === 'white' ? 'black' : 'white'))}>
+        <DrillMode
+          key={drillSide}
+          resolved={{ ...resolved, side: drillSide }}
+          orientation={orientation}
+          onFlip={() => setOrientation((o) => (o === 'white' ? 'black' : 'white'))}
+        >
           <PanelTop resolved={resolved} mode={mode} setMode={setMode} />
+          {sidePicker}
         </DrillMode>
       )}
     </div>
@@ -583,7 +614,63 @@ function Stat({ label, value, tone }: { label: string; value: ReactNode; tone?: 
 
 /* ------------------------------ Описание ------------------------------ */
 
+function EncyclopediaLinks({ lesson }: { lesson: Lesson }) {
+  const entry = encyclopediaById[lesson.id]
+  if (!entry) return null
+  const parent = parentOf(entry)
+  const children = childrenOf(entry)
+  const short = (name: string) => (name.includes(': ') ? name.split(': ').slice(1).join(': ') : name)
+  const lastMoves = (moves: string[], from: number) =>
+    moves
+      .slice(from)
+      .map((m, i) => {
+        const ply = from + i
+        return ply % 2 === 0 ? `${ply / 2 + 1}.${m}` : i === 0 ? `${Math.floor(ply / 2) + 1}...${m}` : m
+      })
+      .join(' ')
+  return (
+    <section className="mt-6 grid gap-3 md:grid-cols-[1fr_2fr]">
+      <div className="rounded-lg border border-line bg-panel p-4">
+        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-white/50">Откуда пришли</h3>
+        {parent ? (
+          <a href={href({ name: 'lesson', id: parent.id })} className="block rounded-md p-2 hover:bg-white/5">
+            <span className="block text-sm font-medium text-fg">{parent.name}</span>
+            <span className="block text-xs text-muted">{parent.eco} · {parent.nameEn}</span>
+          </a>
+        ) : (
+          <p className="text-sm text-muted">Это исходная позиция семейства.</p>
+        )}
+        <a href={href({ name: 'category', id: 'encyclopedia' })} className="mt-2 inline-block text-sm text-accent hover:underline">
+          Вся энциклопедия →
+        </a>
+      </div>
+      <div className="rounded-lg border border-line bg-panel p-4">
+        <h3 className="mb-2 text-sm font-semibold uppercase tracking-wider text-white/50">
+          Продолжения {children.length ? `(${children.length})` : ''}
+        </h3>
+        {children.length ? (
+          <ul className="grid gap-1 sm:grid-cols-2">
+            {children.map((c) => (
+              <li key={c.id}>
+                <a href={href({ name: 'lesson', id: c.id })} className="block rounded-md p-2 hover:bg-white/5">
+                  <span className="block text-sm font-medium text-fg">{short(c.name)}</span>
+                  <span className="block truncate font-mono text-xs text-muted">
+                    {c.eco} · {lastMoves(c.moves, entry.moves.length)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="text-sm text-muted">У этого варианта нет именованных продолжений в каталоге.</p>
+        )}
+      </div>
+    </section>
+  )
+}
+
 function LessonInfo({ lesson }: { lesson: Lesson }) {
+  if (lesson.generated) return <EncyclopediaLinks lesson={lesson} />
   const block = (title: string, items: string[] | undefined, tone: string) =>
     items && items.length ? (
       <div className="rounded-lg border border-line bg-panel p-4">
