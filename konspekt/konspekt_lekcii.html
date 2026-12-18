@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<title>Физика — конспект лекций</title>
+<title>Физика — конспект лекций и практика</title>
 <style>
   @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
   * { box-sizing: border-box; }
@@ -36,6 +36,13 @@
   .figure { text-align: center; margin: 6px 0 10px; break-inside: avoid; }
   .figure svg { max-width: 100%; height: auto; }
   .figure .cap { font-size: 8.8pt; color: #555; font-style: italic; margin-top: 2px; }
+  .cover { text-align: center; padding-top: 14mm; }
+  .toc div { padding: 2.5px 0; }
+  .toc .sep { display:block; text-align:center; color:#0b5d3b; font-weight:bold; border:none; padding-top:8px; letter-spacing:2px; }
+  .part { font-size: 30pt; color: #0b5d3b; text-align: center; margin-top: 80mm; letter-spacing: 4px; font-weight: bold; }
+  .lh.pr { border-color: #0b5d3b; }
+  .lh.pr .meta { color: #0b5d3b; }
+  .add { margin: 6px 0 8px; padding: 5px 10px; background: #fff8e6; border-left: 3px solid #d39b1e; font-size: 9.6pt; break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -43,7 +50,7 @@
 <!-- ============ ОБЛОЖКА ============ -->
 <div class="cover">
   <h1>ФИЗИКА</h1>
-  <div class="s">Конспект лекций</div>
+  <div class="s">Конспект лекций и практика</div>
   <div class="toc">
     <div><span class="d">10.09.2026</span><span>Основные обозначения и формулы (справочник)</span></div>
     <div><span class="d">17.09.2026</span><span>Лекция 1. Методика прямых измерений</span></div>
@@ -52,9 +59,21 @@
     <div><span class="d">15.10.2026</span><span>Лекция 4. Диэлектрики и проводники в электрическом поле</span></div>
     <div><span class="d">22.10.2026</span><span>Лекция 5. Электрический диполь. Потенциал. Электростатическая индукция</span></div>
     <div><span class="d">29.10.2026</span><span>Лекция 6. Электроёмкость. Конденсаторы. Электрический ток</span></div>
-    <div><span class="d">05.11.2026</span><span>Лекция 7. Сторонние силы. ЭДС. Закон Ома</span></div>
+    <div><span class="d">05.11.2026</span><span>Лекция 7. Сторонние силы. ЭДС. Закон Ома. Сверхпроводимость</span></div>
+    <div><span class="d">12.11.2026</span><span>Лекция 8. Закон Ома для участка и полной цепи</span></div>
+    <div><span class="d">26.11.2026</span><span>Лекция 9. Правило Кирхгофа. Магнетизм. Характеристики магнитного поля</span></div>
+    <div><span class="d">03.12.2026</span><span>Лекция 10. Поле прямого тока. Закон Ампера. Сила Лоренца</span></div>
+    <div><span class="d">10.12.2026</span><span>Лекция 11. Макро- и микротоки. Ускорители. Электромагнитная индукция</span></div>
+    <div class="sep">ПРАКТИКА</div>
+    <div><span class="d">11.09.2026</span><span>Практика 1. Напряжённость, поток, ёмкость батареи</span></div>
+    <div><span class="d">25.09.2026</span><span>Практика 2. Поле двух плоскостей. Электрон в поле</span></div>
+    <div><span class="d">12.10.2026</span><span>Практика 3. Формулы напряжённости. Шарик у плоскости</span></div>
+    <div><span class="d">23.10.2026</span><span>Практика 4. Заряженные нити. Поток через поверхность</span></div>
+    <div><span class="d">06.11.2026</span><span>Практика 5. Электростатика: задачи по разделам</span></div>
+    <div><span class="d">20.11.2026</span><span>Практика 6. Постоянный электрический ток</span></div>
+    <div><span class="d">04.12.2026</span><span>Практика 7. Задачи № 20–24</span></div>
   </div>
-  <p class="note" style="text-align:center;margin-top:12mm">В тетради номер стоит только у лекции 1; остальные пронумерованы по порядку.<br>У лекции 3 в тетради написано «8.09.2026», по порядку лекций это 08.10.2026.</p>
+  <p class="note" style="text-align:center;margin-top:6mm">В тетради номер стоит только у лекции 1; остальные лекции и практики пронумерованы по порядку.<br>Даты лекций 3 и 10 и практики 7 в тетради записаны с опиской – исправлены по порядку занятий.</p>
 </div>
 
 <!-- ============ 10.09 СПРАВОЧНИК ============ -->
@@ -595,7 +614,476 @@
 <p>Сопротивление проводника зависит от его размеров и формы, материала и температуры. Сопротивление однородного линейного проводника цилиндрической формы:</p>
 <span class="f">R = ρ·l/S</span>
 <p>ρ – удельное сопротивление материала, l – длина, S – площадь поперечного сечения.</p>
+
+<h2>Удельное сопротивление</h2>
+<p><span class="def">Удельное сопротивление ρ</span> – характеристика вещества, из которого изготовлен проводник; единица – Ом·м.</p>
+<p><b>Эталон:</b> удельное сопротивление равно сопротивлению проводника из данного вещества длиной 1 м и площадью поперечного сечения 1 м².</p>
+<p>Наименьшим удельным сопротивлением обладают:</p>
+<ul>
+  <li>серебро – 1,6·10⁻⁸ Ом·м;</li>
+  <li>медь – 1,7·10⁻⁸ Ом·м.</li>
+</ul>
+
+<h2>Закон Ома в дифференциальной форме</h2>
+<p>Формула I = U/R описывает весь проводник целиком. Дифференциальная форма описывает закон Ома для малого элемента внутри проводника:</p>
+<span class="f">dI = dU·dS / (ρ·dl)</span>
+<p class="note">Если разделить на dS, получается привычная запись j = E/ρ (плотность тока пропорциональна напряжённости поля) – в тетради её нет.</p>
+
+<h2>Сверхпроводимость</h2>
+<p><span class="def">Сверхпроводимость</span> – свойство некоторых проводников, при котором их электрическое сопротивление скачком падает до нуля при охлаждении.</p>
+<p><b>Критическая температура Tк</b> – температура, при которой происходит скачок. В результате материал становится сверхпроводником. Примеры: алюминий (Al) – 1,18 К; ртуть (Hg) – 4,15 К.</p>
+<p><b>Влияние магнитного поля:</b> если на сверхпроводник подействовать сильным магнитным полем, он теряет свойство сверхпроводимости.</p>
+<p><b>Высокотемпературная сверхпроводимость.</b> Главная проблема сверхпроводников – необходимость сильного охлаждения.</p>
+<h3>Эффект Мейснера</h3>
+<p>Если охладить сверхпроводник, находящийся в постоянном магнитном поле, то при переходе в сверхпроводящее состояние магнитное поле полностью вытесняется из его объёма. Эффект обнаружили в 1933 году Мейснер и Оксенфельд.</p>
+<h3>Объяснение сверхпроводимости</h3>
+<p>Сверхпроводимость – это не просто отсутствие сопротивления: электроны в сверхпроводнике ведут себя как сверхтекучая жидкость.</p>
+<p><b>Механизм образования пар:</b></p>
+<ol>
+  <li>электроны – фермионы и подчиняются статистике Ферми–Дирака [?];</li>
+  <li>при сверхнизких температурах тепловые колебания атомов замирают;</li>
+  <li>между электронами возникают силы притяжения;</li>
+  <li>образовавшиеся пары ведут себя как частицы с целочисленным спином;</li>
+  <li>пары образуют сверхпроводящий ток.</li>
+</ol>
 </div>
+
+<!-- ============ ЛЕКЦИЯ 8 ============ -->
+<div class="lec">
+<div class="lh"><div class="meta">ЛЕКЦИЯ 8 <span>12.11.2026</span></div><h1>Закон Ома для участка цепи и для полной цепи</h1></div>
+<p class="note">Запись этого дня в тетради короткая: две формулы, третий пункт оставлен пустым.</p>
+<ol>
+  <li>Закон Ома для однородного участка цепи (без ЭДС):
+    <span class="f">I = U/R = (φ₁ − φ₂)/R₁₂</span></li>
+  <li>Закон Ома для полной (замкнутой) цепи:
+    <span class="f">I = ε/(R + r)</span></li>
+</ol>
+</div>
+
+<!-- ============ ЛЕКЦИЯ 9 ============ -->
+<div class="lec">
+<div class="lh"><div class="meta">ЛЕКЦИЯ 9 <span>26.11.2026</span></div><h1>Второе правило Кирхгофа. Магнетизм. Характеристики магнитного поля</h1></div>
+
+<h2>Второе правило Кирхгофа</h2>
+<p>В любом замкнутом контуре, произвольно выбранном в разветвлённой электрической цепи, алгебраическая сумма произведений сил токов Iᵢ на сопротивления Rᵢ соответствующих участков контура равна алгебраической сумме ЭДС εₖ, встречающихся в этом контуре:</p>
+<span class="f">ΣIᵢRᵢ = Σεₖ</span>
+<p><b>Условие независимости уравнений.</b> Независимыми являются только те уравнения, которые составлены для контуров, не получающихся наложением других контуров друг на друга.</p>
+<p>Общее число независимых уравнений, составленных по первому и второму правилам Кирхгофа, всегда равно числу различных токов, текущих в разветвлённой цепи.</p>
+<p class="note">Первое правило Кирхгофа (сумма токов в узле равна нулю) в тетради не записано.</p>
+
+<h2>Магнетизм</h2>
+<p><span class="def">Магнитное поле</span> – силовое поле в пространстве, окружающем токи и постоянные магниты. Его обнаруживают по силовому действию на внесённые в него проводники с током или постоянные магниты.</p>
+<p><b>Характерная особенность магнитного поля:</b> оно создаётся только движущимися зарядами и действует только на движущиеся в этом поле заряды.</p>
+<p>Характер воздействия магнитного поля на проводник с током зависит от:</p>
+<ol>
+  <li>формы проводника;</li>
+  <li>расположения проводника;</li>
+  <li>направления тока.</li>
+</ol>
+
+<h2>Направление магнитного поля</h2>
+<p><b>Ориентирующее действие:</b> магнитное поле ориентирует рамку с током – на рамку действует пара сил, поворачивающая её определённым образом.</p>
+<p>Два равноценных способа определить направление поля в данной точке:</p>
+<ol>
+  <li>направление, вдоль которого устанавливается положительная нормаль n̄ к свободно подвешенной рамке с током;</li>
+  <li>направление, совпадающее с направлением силы, действующей на северный полюс (N) магнитной стрелки, помещённой в эту точку.</li>
+</ol>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="410" height="150" viewBox="0 0 410 150"><line x1="15" y1="30" x2="393.0" y2="30.0" stroke="#9aa" stroke-width="1.2"/><polygon points="400,30 393.0,26.9 393.0,33.1" fill="#9aa"/><line x1="15" y1="75" x2="393.0" y2="75.0" stroke="#9aa" stroke-width="1.2"/><polygon points="400,75 393.0,71.8 393.0,78.2" fill="#9aa"/><line x1="15" y1="120" x2="393.0" y2="120.0" stroke="#9aa" stroke-width="1.2"/><polygon points="400,120 393.0,116.8 393.0,123.2" fill="#9aa"/><text x="388" y="22" font-family="DejaVu Sans, Arial" font-size="15" fill="#0b5d3b" text-anchor="middle" font-weight="normal">B̄</text><ellipse cx="150" cy="75" rx="16" ry="50" fill="none" stroke="#c0392b" stroke-width="2.4"/><polygon points="134.0,80.0 138.1,71.0 129.9,71.0" fill="#c0392b"/><polygon points="166.0,70.0 161.9,79.0 170.1,79.0" fill="#c0392b"/><text x="118" y="135" font-family="DejaVu Sans, Arial" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="normal" font-style="italic">I</text><line x1="150" y1="75" x2="225.0" y2="75.0" stroke="#1f4e9c" stroke-width="2.6"/><polygon points="235,75 225.0,70.5 225.0,79.5" fill="#1f4e9c"/><text x="232" y="66" font-family="DejaVu Sans, Arial" font-size="15" fill="#1f4e9c" text-anchor="middle" font-weight="normal">n̄</text><polygon points="300,75 330,62 360,75 330,88" fill="#c8d6ee" stroke="#1f4e9c"/><polygon points="330,62 360,75 330,88" fill="#f3c6c1" stroke="#c0392b"/><text x="312" y="79" font-family="DejaVu Sans, Arial" font-size="11" fill="#1f4e9c" text-anchor="middle" font-weight="bold">S</text><text x="345" y="79" font-family="DejaVu Sans, Arial" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">N</text></svg><div class="cap">Рис. 15. Рамка с током и магнитная стрелка: нормаль n̄ и полюс N устанавливаются вдоль B̄</div></div>
+
+<h2>Основные характеристики магнитного поля</h2>
+<h3>1) Вращающий момент рамки с током</h3>
+<p>На рамку с током в магнитном поле действует пара сил, создающая вращающий момент M̄. Его величина зависит и от свойств поля, и от свойств рамки:</p>
+<span class="f">M̄ = [p̄m, B̄]</span>
+<p>B̄ – вектор магнитной индукции, p̄m – вектор магнитного момента рамки с током.</p>
+<span class="f">Модуль вращающего момента: M = pm·B·sin α</span>
+<p>Максимальный момент достигается при α = π/2 (sin α = 1):</p>
+<span class="f">Mmax = pm·B</span>
+<h3>2) Магнитный момент рамки с током</h3>
+<p>Магнитный момент зависит от силы тока I в контуре и его площади S:</p>
+<span class="f">p̄m = IS·n̄ &nbsp;·&nbsp; pm = IS &nbsp;·&nbsp; Mmax = ISB</span>
+<h3>3) Магнитная индукция</h3>
+<p>Если в данную точку поля помещать рамки с разными магнитными моментами, на них действуют разные вращающие моменты, но отношение Mmax/pm одинаково и равно индукции поля:</p>
+<span class="f">B = Mmax / pm</span>
+<p><b>Магнитная индукция – силовая характеристика магнитного поля.</b></p>
+
+<h2>Линии магнитной индукции</h2>
+<p><span class="def">Линии магнитной индукции</span> – линии, касательные к которым в каждой точке совпадают с направлением вектора B̄.</p>
+<p><b>Свойство замкнутости (вихревое поле).</b> Линии магнитной индукции всегда замкнуты и охватывают проводники с током. Поэтому магнитное поле – вихревое. Этим оно отличается от электростатического поля, линии которого начинаются на положительных зарядах и заканчиваются на отрицательных.</p>
+<p><b>Правило буравчика:</b> если ввинчивать буравчик по направлению тока в проводнике, то направление вращения рукоятки укажет направление линий магнитной индукции.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="190" viewBox="0 0 420 190"><line x1="110" y1="170" x2="110.0" y2="22.0" stroke="#c0392b" stroke-width="2.4"/><polygon points="110,12 105.5,22.0 114.5,22.0" fill="#c0392b"/><text x="124" y="22" font-family="DejaVu Sans, Arial" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="normal" font-style="italic">I</text><ellipse cx="110" cy="95" rx="35" ry="10" fill="none" stroke="#0b5d3b" stroke-width="1.5"/><polygon points="127.5,103.7 120.1,101.7 121.1,107.9" fill="#0b5d3b"/><ellipse cx="110" cy="95" rx="55" ry="14" fill="none" stroke="#0b5d3b" stroke-width="1.5"/><polygon points="137.5,107.1 130.1,105.0 131.0,111.3" fill="#0b5d3b"/><ellipse cx="110" cy="95" rx="78" ry="18" fill="none" stroke="#0b5d3b" stroke-width="1.5"/><polygon points="149.0,110.6 141.6,108.4 142.5,114.6" fill="#0b5d3b"/><text x="200" y="122" font-family="DejaVu Sans, Arial" font-size="15" fill="#0b5d3b" text-anchor="middle" font-weight="normal">B̄</text><circle cx="320" cy="95" r="22" fill="none" stroke="#0b5d3b" stroke-width="1.5"/><polygon points="316.0,73.0 323.0,76.2 323.0,69.8" fill="#0b5d3b"/><circle cx="320" cy="95" r="42" fill="none" stroke="#0b5d3b" stroke-width="1.5"/><polygon points="316.0,53.0 323.0,56.1 323.0,49.9" fill="#0b5d3b"/><circle cx="320" cy="95" r="62" fill="none" stroke="#0b5d3b" stroke-width="1.5"/><polygon points="316.0,33.0 323.0,36.1 323.0,29.9" fill="#0b5d3b"/><circle cx="320" cy="95" r="8" fill="white" stroke="#c0392b" stroke-width="2"/><circle cx="320" cy="95" r="2.5" fill="#c0392b"/><text x="320" y="180" font-family="DejaVu Sans, Arial" font-size="11" fill="#777" text-anchor="middle" font-weight="normal">вид сверху: ток «к нам» ⊙</text></svg><div class="cap">Рис. 16. Линии магнитной индукции прямого тока – замкнутые окружности (правило буравчика)</div></div>
+<p>Вблизи проводника линии магнитной индукции лежат в плоскостях, перпендикулярных проводнику.</p>
+
+<h2>Магнитное поле соленоида</h2>
+<p>Магнитное поле соленоида подобно полю полосового магнита.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="450" height="195" viewBox="0 0 450 195"><path d="M 170,89 C 218.0,40.4 12.0,40.4 60,89" fill="none" stroke="#0b5d3b" stroke-width="1.4"/><path d="M 170,101 C 218.0,149.6 12.0,149.6 60,101" fill="none" stroke="#0b5d3b" stroke-width="1.4"/><polygon points="111.0,53.8 118.0,57.0 118.0,50.7" fill="#0b5d3b"/><polygon points="111.0,136.2 118.0,139.3 118.0,133.0" fill="#0b5d3b"/><path d="M 170,89 C 242.0,14.399999999999991 -12.0,14.399999999999991 60,89" fill="none" stroke="#0b5d3b" stroke-width="1.4"/><path d="M 170,101 C 242.0,175.60000000000002 -12.0,175.60000000000002 60,101" fill="none" stroke="#0b5d3b" stroke-width="1.4"/><polygon points="111.0,34.2 118.0,37.4 118.0,31.1" fill="#0b5d3b"/><polygon points="111.0,155.8 118.0,158.9 118.0,152.6" fill="#0b5d3b"/><rect x="60" y="78" width="110" height="34" fill="#f7f7f7" stroke="#555"/><line x1="66" y1="76" x2="72" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="77" y1="76" x2="83" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="88" y1="76" x2="94" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="99" y1="76" x2="105" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="110" y1="76" x2="116" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="121" y1="76" x2="127" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="132" y1="76" x2="138" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="143" y1="76" x2="149" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="154" y1="76" x2="160" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="165" y1="76" x2="171" y2="114" stroke="#b07a2a" stroke-width="2"/><line x1="45" y1="95" x2="183.0" y2="95.0" stroke="#0b5d3b" stroke-width="1.6"/><polygon points="190,95 183.0,91.8 183.0,98.2" fill="#0b5d3b"/><text x="186" y="84" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">N</text><text x="44" y="84" font-family="DejaVu Sans, Arial" font-size="13" fill="#1f4e9c" text-anchor="middle" font-weight="bold">S</text><text x="115" y="185" font-family="DejaVu Sans, Arial" font-size="12" fill="#777" text-anchor="middle" font-weight="normal">соленоид</text><path d="M 380,89 C 428.0,40.4 222.0,40.4 270,89" fill="none" stroke="#0b5d3b" stroke-width="1.4"/><path d="M 380,101 C 428.0,149.6 222.0,149.6 270,101" fill="none" stroke="#0b5d3b" stroke-width="1.4"/><polygon points="321.0,53.8 328.0,57.0 328.0,50.7" fill="#0b5d3b"/><polygon points="321.0,136.2 328.0,139.3 328.0,133.0" fill="#0b5d3b"/><path d="M 380,89 C 452.0,14.399999999999991 198.0,14.399999999999991 270,89" fill="none" stroke="#0b5d3b" stroke-width="1.4"/><path d="M 380,101 C 452.0,175.60000000000002 198.0,175.60000000000002 270,101" fill="none" stroke="#0b5d3b" stroke-width="1.4"/><polygon points="321.0,34.2 328.0,37.4 328.0,31.1" fill="#0b5d3b"/><polygon points="321.0,155.8 328.0,158.9 328.0,152.6" fill="#0b5d3b"/><rect x="270" y="80" width="55" height="30" fill="#c8d6ee" stroke="#1f4e9c"/><rect x="325" y="80" width="55" height="30" fill="#f3c6c1" stroke="#c0392b"/><text x="297" y="100" font-family="DejaVu Sans, Arial" font-size="14" fill="#1f4e9c" text-anchor="middle" font-weight="bold">S</text><text x="352" y="100" font-family="DejaVu Sans, Arial" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="bold">N</text><text x="325" y="185" font-family="DejaVu Sans, Arial" font-size="12" fill="#777" text-anchor="middle" font-weight="normal">полосовой магнит</text></svg><div class="cap">Рис. 17. Поле соленоида подобно полю полосового магнита</div></div>
+<p><b>Северный полюс соленоида</b> – тот его конец, глядя с которого ток в витках виден идущим против часовой стрелки.</p>
+
+<h2>Вектор напряжённости магнитного поля</h2>
+<p>Магнитное поле макротоков описывается вектором напряжённости H̄. Для изотропной среды векторы магнитной индукции и напряжённости связаны:</p>
+<span class="f">B̄ = μμ₀H̄</span>
+<p>H – напряжённость поля, создаваемого макротоками; μ₀ = 4π·10⁻⁷ Гн/м – магнитная постоянная.</p>
+
+<h2>Закон Био–Савара–Лапласа. Выводы</h2>
+<ol>
+  <li>Во всех случаях индукция магнитного поля пропорциональна силе тока в проводнике.</li>
+  <li>Индукция магнитного поля зависит от формы и размеров проводника с током.</li>
+  <li>Индукция в произвольной точке зависит от расположения этой точки относительно проводника с током.</li>
+</ol>
+<span class="f">dB̄ = k·I·[dl̄, r̄]/r³</span>
+</div>
+
+<!-- ============ ЛЕКЦИЯ 10 ============ -->
+<div class="lec">
+<div class="lh"><div class="meta">ЛЕКЦИЯ 10 <span>03.12.2026</span></div><h1>Поле прямого тока. Закон Ампера. Магнитная индукция. Сила Лоренца</h1></div>
+<p class="note">В тетради дата похожа на «3.11.26», но запись идёт после 26.11, поэтому стоит 03.12.2026.</p>
+
+<h2>Магнитное поле прямого тока</h2>
+<p>Закон Био–Савара–Лапласа в скалярном виде:</p>
+<span class="f">dB = (μμ₀/4π) · I·dl·sin(dl̂, r̂) / r²</span>
+
+<h2>Закон Ампера</h2>
+<p>Сила, с которой магнитное поле действует на малый элемент проводника dl с током I, прямо пропорциональна силе тока, длине элемента и модулю магнитной индукции B.</p>
+<span class="f">В скалярной форме: dF = I·B·dl·sin(dl̂, B̂)</span>
+<span class="f">В векторной форме: dF̄ = I·[dl̄ × B̄]</span>
+<p><b>Правило левой руки.</b> Если расположить левую руку так, чтобы вектор магнитной индукции входил в ладонь, а четыре вытянутых пальца были направлены вдоль тока I, то отогнутый большой палец покажет направление силы Ампера.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="185" viewBox="0 0 420 185"><g stroke="#9aa" stroke-width="1.3"><circle cx="40" cy="25" r="6" fill="none"/><line x1="36" y1="21" x2="44" y2="29"/><line x1="36" y1="29" x2="44" y2="21"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="40" cy="95" r="6" fill="none"/><line x1="36" y1="91" x2="44" y2="99"/><line x1="36" y1="99" x2="44" y2="91"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="40" cy="150" r="6" fill="none"/><line x1="36" y1="146" x2="44" y2="154"/><line x1="36" y1="154" x2="44" y2="146"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="85" cy="25" r="6" fill="none"/><line x1="81" y1="21" x2="89" y2="29"/><line x1="81" y1="29" x2="89" y2="21"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="85" cy="95" r="6" fill="none"/><line x1="81" y1="91" x2="89" y2="99"/><line x1="81" y1="99" x2="89" y2="91"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="85" cy="150" r="6" fill="none"/><line x1="81" y1="146" x2="89" y2="154"/><line x1="81" y1="154" x2="89" y2="146"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="130" cy="25" r="6" fill="none"/><line x1="126" y1="21" x2="134" y2="29"/><line x1="126" y1="29" x2="134" y2="21"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="130" cy="95" r="6" fill="none"/><line x1="126" y1="91" x2="134" y2="99"/><line x1="126" y1="99" x2="134" y2="91"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="130" cy="150" r="6" fill="none"/><line x1="126" y1="146" x2="134" y2="154"/><line x1="126" y1="154" x2="134" y2="146"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="175" cy="25" r="6" fill="none"/><line x1="171" y1="21" x2="179" y2="29"/><line x1="171" y1="29" x2="179" y2="21"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="175" cy="95" r="6" fill="none"/><line x1="171" y1="91" x2="179" y2="99"/><line x1="171" y1="99" x2="179" y2="91"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="175" cy="150" r="6" fill="none"/><line x1="171" y1="146" x2="179" y2="154"/><line x1="171" y1="154" x2="179" y2="146"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="220" cy="25" r="6" fill="none"/><line x1="216" y1="21" x2="224" y2="29"/><line x1="216" y1="29" x2="224" y2="21"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="220" cy="95" r="6" fill="none"/><line x1="216" y1="91" x2="224" y2="99"/><line x1="216" y1="99" x2="224" y2="91"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="220" cy="150" r="6" fill="none"/><line x1="216" y1="146" x2="224" y2="154"/><line x1="216" y1="154" x2="224" y2="146"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="265" cy="25" r="6" fill="none"/><line x1="261" y1="21" x2="269" y2="29"/><line x1="261" y1="29" x2="269" y2="21"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="265" cy="95" r="6" fill="none"/><line x1="261" y1="91" x2="269" y2="99"/><line x1="261" y1="99" x2="269" y2="91"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="265" cy="150" r="6" fill="none"/><line x1="261" y1="146" x2="269" y2="154"/><line x1="261" y1="154" x2="269" y2="146"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="310" cy="25" r="6" fill="none"/><line x1="306" y1="21" x2="314" y2="29"/><line x1="306" y1="29" x2="314" y2="21"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="310" cy="95" r="6" fill="none"/><line x1="306" y1="91" x2="314" y2="99"/><line x1="306" y1="99" x2="314" y2="91"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="310" cy="150" r="6" fill="none"/><line x1="306" y1="146" x2="314" y2="154"/><line x1="306" y1="154" x2="314" y2="146"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="355" cy="25" r="6" fill="none"/><line x1="351" y1="21" x2="359" y2="29"/><line x1="351" y1="29" x2="359" y2="21"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="355" cy="95" r="6" fill="none"/><line x1="351" y1="91" x2="359" y2="99"/><line x1="351" y1="99" x2="359" y2="91"/></g><g stroke="#9aa" stroke-width="1.3"><circle cx="355" cy="150" r="6" fill="none"/><line x1="351" y1="146" x2="359" y2="154"/><line x1="351" y1="154" x2="359" y2="146"/></g><line x1="20" y1="120" x2="400" y2="120" stroke="#222" stroke-width="3"/><polygon points="300.0,120.0 289.0,115.0 289.0,125.0" fill="#c0392b"/><text x="300" y="140" font-family="DejaVu Sans, Arial" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="normal">I·dl̄</text><line x1="210" y1="116" x2="210.0" y2="50.0" stroke="#0b5d3b" stroke-width="2.6"/><polygon points="210,40 205.5,50.0 214.5,50.0" fill="#0b5d3b"/><text x="225" y="50" font-family="DejaVu Sans, Arial" font-size="15" fill="#0b5d3b" text-anchor="start" font-weight="normal">dF̄</text><text x="395" y="175" font-family="DejaVu Sans, Arial" font-size="12" fill="#777" text-anchor="end" font-weight="normal">B̄ ⊗ (от нас)</text></svg><div class="cap">Рис. 18. Сила Ампера dF̄ = I[dl̄ × B̄] перпендикулярна и току, и полю</div></div>
+
+<h2>Магнитная постоянная</h2>
+<p>Два параллельных проводника с токами I₁ и I₂ в вакууме (μ = 1) на расстоянии a действуют друг на друга с силой, приходящейся на единицу длины:</p>
+<span class="f">dF/dl = (μ₀/4π) · 2I₁I₂/a</span>
+<p><b>1 ампер</b> – сила неизменяющегося тока, который, проходя по двум параллельным прямолинейным проводникам бесконечной длины и ничтожно малого сечения, расположенным в вакууме на расстоянии 1 м, вызывает между ними силу 2·10⁻⁷ Н на каждый метр длины. При I₁ = I₂ = 1 А и a = 1 м:</p>
+<span class="f">2·10⁻⁷ Н/м = (μ₀/4π) · 2·1 А·1 А / 1 м &nbsp;⇒&nbsp; μ₀ = 4π·10⁻⁷ Н/А² = 4π·10⁻⁷ Гн/м</span>
+<p>Закон Ампера позволяет найти численное значение B. Пусть элемент dl перпендикулярен полю (sin = 1), тогда:</p>
+<span class="f">dF = I·B·dl</span>
+
+<h2>Модуль магнитной индукции</h2>
+<span class="f">B = (1/I) · dF/dl</span>
+<p>B̄ – силовая характеристика магнитного поля, так же как Ē – силовая характеристика электростатического поля.</p>
+<h3>Единица магнитной индукции – тесла (Тл)</h3>
+<p>1 Тл – индукция такого однородного магнитного поля, которое действует с силой 1 Н на каждый метр длины прямолинейного проводника, расположенного перпендикулярно полю, если по проводнику идёт ток 1 А.</p>
+<span class="f">1 Тл = 1 Н/(А·м) = 1 Дж/(А·м²) = 1 В·с/м²</span>
+<p>Связь индукции с напряжённостью поля:</p>
+<span class="f">B = μμ₀H; &nbsp;в вакууме (μ = 1): H = B/μ₀, &nbsp;[H] = А/м</span>
+
+<h2>Магнитное поле движущегося заряда</h2>
+<p>Ток – упорядоченное движение зарядов, поэтому любой движущийся заряд создаёт вокруг себя магнитное поле. Поле точечного заряда Q, движущегося с нерелятивистской скоростью v = const, в точке M:</p>
+<span class="f">B̄ = (μμ₀/4π) · Q·[v̄, r̄] / r³</span>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="165" viewBox="0 0 420 165"><polygon points="70,150 330,150 390,90 130,90" fill="#eef4fb" stroke="#7a9cc8" stroke-width="1.3"/><circle cx="150" cy="125" r="9" fill="white" stroke="#c0392b" stroke-width="2"/><line x1="145" y1="125" x2="155" y2="125" stroke="#c0392b" stroke-width="2"/><line x1="150" y1="120" x2="150" y2="130" stroke="#c0392b" stroke-width="2"/><text x="140" y="146" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">Q</text><line x1="160" y1="125" x2="232.0" y2="125.0" stroke="#c0392b" stroke-width="2"/><polygon points="240,125 232.0,121.4 232.0,128.6" fill="#c0392b"/><text x="232" y="142" font-family="DejaVu Sans, Arial" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="normal">v̄</text><line x1="158" y1="121" x2="282.1" y2="106.9" stroke="#222" stroke-width="1.6"/><polygon points="290,106 281.6,103.3 282.5,110.5" fill="#222"/><text x="228" y="104" font-family="DejaVu Sans, Arial" font-size="14" fill="#222" text-anchor="middle" font-weight="normal" font-style="italic">r̄</text><circle cx="292" cy="106" r="3" fill="#222"/><text x="306" y="112" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">M</text><path d="M 190,125 A 30,30 0 0 0 188,117" fill="none" stroke="#222"/><text x="198" y="120" font-family="DejaVu Sans, Arial" font-size="12" fill="#222" text-anchor="middle" font-weight="normal" font-style="italic">α</text><line x1="292" y1="106" x2="292.0" y2="34.0" stroke="#0b5d3b" stroke-width="2.4"/><polygon points="292,25 287.9,34.0 296.1,34.0" fill="#0b5d3b"/><text x="306" y="35" font-family="DejaVu Sans, Arial" font-size="15" fill="#0b5d3b" text-anchor="start" font-weight="normal">B̄</text></svg><div class="cap">Рис. 19. Поле движущегося заряда: B̄ перпендикулярен плоскости векторов v̄ и r̄</div></div>
+<span class="f">Модуль: B = (μμ₀/4π) · Q·v·sin α / r²</span>
+<p>Движущийся заряд по своим свойствам эквивалентен элементу тока:</p>
+<span class="f">I·dl̄ = Q·v̄</span>
+
+<h2>Действие магнитного поля на движущийся заряд. Сила Лоренца</h2>
+<p>Сила, с которой магнитное поле действует на заряд Q, движущийся со скоростью v̄, – <b>сила Лоренца</b>:</p>
+<span class="f">F̄ = Q·[v̄, B̄]</span>
+<p><b>Правило левой руки:</b> если ладонь левой руки расположить так, чтобы в неё входил вектор B̄, а четыре вытянутых пальца направить вдоль v̄, то отогнутый большой палец покажет направление силы, действующей на положительный заряд. На отрицательный заряд сила действует в противоположную сторону.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="430" height="165" viewBox="0 0 430 165"><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="30" cy="20" r="5"/></g><circle cx="30" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="30" cy="70" r="5"/></g><circle cx="30" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="30" cy="125" r="5"/></g><circle cx="30" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="70" cy="20" r="5"/></g><circle cx="70" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="70" cy="70" r="5"/></g><circle cx="70" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="70" cy="125" r="5"/></g><circle cx="70" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="110" cy="20" r="5"/></g><circle cx="110" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="110" cy="70" r="5"/></g><circle cx="110" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="110" cy="125" r="5"/></g><circle cx="110" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="150" cy="20" r="5"/></g><circle cx="150" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="150" cy="70" r="5"/></g><circle cx="150" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="150" cy="125" r="5"/></g><circle cx="150" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="190" cy="20" r="5"/></g><circle cx="190" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="190" cy="70" r="5"/></g><circle cx="190" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="190" cy="125" r="5"/></g><circle cx="190" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="230" cy="20" r="5"/></g><circle cx="230" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="230" cy="70" r="5"/></g><circle cx="230" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="230" cy="125" r="5"/></g><circle cx="230" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="270" cy="20" r="5"/></g><circle cx="270" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="270" cy="70" r="5"/></g><circle cx="270" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="270" cy="125" r="5"/></g><circle cx="270" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="310" cy="20" r="5"/></g><circle cx="310" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="310" cy="70" r="5"/></g><circle cx="310" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="310" cy="125" r="5"/></g><circle cx="310" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="350" cy="20" r="5"/></g><circle cx="350" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="350" cy="70" r="5"/></g><circle cx="350" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="350" cy="125" r="5"/></g><circle cx="350" cy="125" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="390" cy="20" r="5"/></g><circle cx="390" cy="20" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="390" cy="70" r="5"/></g><circle cx="390" cy="70" r="1.6" fill="#9aa"/><g fill="none" stroke="#9aa" stroke-width="1.2"><circle cx="390" cy="125" r="5"/></g><circle cx="390" cy="125" r="1.6" fill="#9aa"/><circle cx="110" cy="70" r="13" fill="white" stroke="#c0392b" stroke-width="2"/><line x1="105" y1="70" x2="115" y2="70" stroke="#c0392b" stroke-width="2"/><line x1="110" y1="65" x2="110" y2="75" stroke="#c0392b" stroke-width="2"/><line x1="124" y1="70" x2="186.0" y2="70.0" stroke="#c0392b" stroke-width="2.2"/><polygon points="195,70 186.0,66.0 186.0,74.0" fill="#c0392b"/><text x="190" y="60" font-family="DejaVu Sans, Arial" font-size="14" fill="#c0392b" text-anchor="middle" font-weight="normal">v̄</text><line x1="110" y1="84" x2="110.0" y2="131.0" stroke="#0b5d3b" stroke-width="2.4"/><polygon points="110,140 114.0,131.0 106.0,131.0" fill="#0b5d3b"/><text x="122" y="140" font-family="DejaVu Sans, Arial" font-size="15" fill="#0b5d3b" text-anchor="start" font-weight="normal">F̄</text><circle cx="300" cy="70" r="13" fill="white" stroke="#1f4e9c" stroke-width="2"/><line x1="295" y1="70" x2="305" y2="70" stroke="#1f4e9c" stroke-width="2"/><line x1="314" y1="70" x2="376.0" y2="70.0" stroke="#1f4e9c" stroke-width="2.2"/><polygon points="385,70 376.0,66.0 376.0,74.0" fill="#1f4e9c"/><text x="380" y="60" font-family="DejaVu Sans, Arial" font-size="14" fill="#1f4e9c" text-anchor="middle" font-weight="normal">v̄</text><line x1="300" y1="56" x2="300.0" y2="14.0" stroke="#0b5d3b" stroke-width="2.4"/><polygon points="300,5 295.9,14.0 304.1,14.0" fill="#0b5d3b"/><text x="312" y="16" font-family="DejaVu Sans, Arial" font-size="15" fill="#0b5d3b" text-anchor="start" font-weight="normal">F̄</text><text x="410" y="158" font-family="DejaVu Sans, Arial" font-size="12" fill="#777" text-anchor="end" font-weight="normal">B̄ ⊙ (к нам)</text></svg><div class="cap">Рис. 20. Сила Лоренца на положительный и отрицательный заряды направлена в разные стороны</div></div>
+<p>Магнитное поле действует только на движущиеся в нём заряды.</p>
+</div>
+
+<!-- ============ ЛЕКЦИЯ 11 ============ -->
+<div class="lec">
+<div class="lh"><div class="meta">ЛЕКЦИЯ 11 <span>10.12.2026</span></div><h1>Поле макро- и микротоков. Ускорители заряженных частиц. Электромагнитная индукция</h1></div>
+
+<h2>Поле макро- и микротоков. Гипотеза Ампера</h2>
+<p>Ампер предположил, что в любом теле существуют микроскопические токи, обусловленные движением электронов в атомах (молекулярные токи). Эти микротоки могут ориентироваться во внешнем магнитном поле (поле макротоков) и создавать собственное дополнительное поле.</p>
+<p>Результирующее магнитное поле в веществе складывается из:</p>
+<ol>
+  <li>поля, создаваемого макротоками;</li>
+  <li>поля, создаваемого ориентированными микротоками.</li>
+</ol>
+<h3>Вектор магнитной индукции B̄</h3>
+<p>Характеризует результирующее магнитное поле, создаваемое всеми макро- и микротоками. При одном и том же токе (и прочих равных условиях) индукция B̄ в разных средах будет разной.</p>
+<h3>Вектор напряжённости магнитного поля H̄</h3>
+<p>Описывает магнитное поле макротоков. Для изотропной однородной среды:</p>
+<span class="f">B̄ = μμ₀H̄</span>
+<ul>
+  <li>H̄ – напряжённость поля, создаваемого макротоками;</li>
+  <li>μ₀ = 4π·10⁻⁷ Гн/м – магнитная постоянная;</li>
+  <li>μ – магнитная проницаемость среды (в вакууме μ = 1).</li>
+</ul>
+
+<h2>Принцип суперпозиции. Закон Био–Савара–Лапласа</h2>
+<p>В 1820 году французские учёные Ж. Био и Ф. Савар экспериментально установили, от чего зависит индукция магнитного поля проводников с током (см. выводы в лекции 9).</p>
+
+<h2>Формула Лоренца</h2>
+<p>Если на движущийся заряд одновременно действуют магнитное поле с индукцией B̄ и электрическое поле с напряжённостью Ē, то результирующая сила:</p>
+<span class="f">F̄ = Q·Ē + Q·[v̄, B̄]</span>
+
+<h2>Ускорители заряженных частиц</h2>
+<p>Ускорители характеризуются типом ускоряемых частиц, энергией, сообщаемой частицам, и интенсивностью пучка.</p>
+<p>По режиму работы:</p>
+<ul>
+  <li><b>непрерывные</b> – из них выходит равномерный во времени пучок;</li>
+  <li><b>импульсные</b> – частицы вылетают порциями.</li>
+</ul>
+<p>По форме траектории и механизму ускорения:</p>
+<ul>
+  <li><b>линейные</b> – траектория частиц близка к прямой;</li>
+  <li><b>циклические и индукционные</b> – траектория частиц – окружность или спираль.</li>
+</ul>
+<h3>Типы ускорителей</h3>
+<ol>
+  <li><b>Линейный ускоритель.</b> Частицы ускоряются электростатическим полем. Частица с зарядом Q проходит разность потенциалов (φ₁ − φ₂) и получает энергию W = Q(φ₁ − φ₂). Так частицы ускоряют до энергии около 10 МэВ.</li>
+  <li><b>Линейный резонансный ускоритель.</b> Ускорение – переменным электрическим полем сверхвысокой частоты. Поле должно изменяться синхронно с движением частиц.</li>
+  <li><b>Циклотрон.</b> Ускоритель тяжёлых частиц; для электронов не подходит из-за их малой массы. Частица движется в постоянном магнитном поле и периодически проходит через ускоряющие промежутки с переменным электрическим полем. Для непрерывного ускорения период обращения частицы в магнитном поле должен быть строго равен периоду колебаний электрического поля. Циклотрон ускоряет протоны до энергий около 25 МэВ.
+  <div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="205" viewBox="0 0 420 205"><path d="M 144,15 A 80,80 0 0 0 144,175 Z" fill="#eef4fb" stroke="#1f4e9c" stroke-width="1.6"/><path d="M 156,15 A 80,80 0 0 1 156,175 Z" fill="#eef4fb" stroke="#1f4e9c" stroke-width="1.6"/><path d="M 150,95 A 8,8 0 0 1 166,95 A 14,14 0 0 1 138,95 A 20,20 0 0 1 178,95 A 26,26 0 0 1 126,95 A 32,32 0 0 1 190,95 A 38,38 0 0 1 114,95 A 44,44 0 0 1 202,95" fill="none" stroke="#c0392b" stroke-width="1.6"/><text x="100" y="195" font-family="DejaVu Sans, Arial" font-size="11" fill="#777" text-anchor="middle" font-weight="normal">дуанты</text><text x="200" y="195" font-family="DejaVu Sans, Arial" font-size="11" fill="#777" text-anchor="middle" font-weight="normal">дуанты</text><text x="150" y="12" font-family="DejaVu Sans, Arial" font-size="16" fill="#222" text-anchor="middle" font-weight="bold">~</text><text x="270" y="80" font-family="DejaVu Sans, Arial" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal">траектория –</text><text x="270" y="96" font-family="DejaVu Sans, Arial" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal">раскручивающаяся</text><text x="270" y="112" font-family="DejaVu Sans, Arial" font-size="12" fill="#c0392b" text-anchor="start" font-weight="normal">спираль</text></svg><div class="cap">Рис. 21. Циклотрон: частица ускоряется в зазоре между дуантами и движется по спирали</div></div></li>
+  <li><b>Фазотрон.</b> Циклический резонансный ускоритель тяжёлых частиц (протонов, ионов, α-частиц). Управляющее магнитное поле постоянно, а частота ускоряющего электрического поля медленно меняется. Частицы движутся по спирали и ускоряются до 1 ГэВ.</li>
+  <li><b>Синхротрон.</b> Циклический резонансный ускоритель ультрарелятивистских электронов. Особенности: управляющее магнитное поле изменяется во времени, а частота ускоряющего электрического поля постоянна. Электроны ускоряются до 5·10⁹ эВ (5 ГэВ).</li>
+  <li><b>Синхрофазотрон.</b> Циклический резонансный ускоритель тяжёлых частиц (протонов, ионов, α-частиц). Меняются и управляющее магнитное поле, и частота ускоряющего электрического поля.</li>
+  <li><b>Бетатрон.</b> Циклический индукционный ускоритель электронов. Ускорение происходит вихревым электрическим полем.</li>
+</ol>
+
+<h2>Эффект Холла</h2>
+<p><span class="def">Эффект Холла</span> – возникновение поперечного электрического поля в проводнике или полупроводнике с током, помещённом в магнитное поле.</p>
+
+<h2>Соленоид и тороид</h2>
+<ul>
+  <li><span class="def">Соленоид</span> – свёрнутый в спираль изолированный проводник, по которому течёт электрический ток.</li>
+  <li><span class="def">Тороид</span> – кольцевая катушка с витками, намотанными на сердечник в форме тора, по которой течёт ток.</li>
+</ul>
+
+<h2>Электромагнитная индукция</h2>
+<p><span class="def">Электромагнитная индукция</span> – явление возникновения ЭДС в проводнике при его перемещении в магнитном поле, либо в замкнутом проводящем контуре вследствие его движения в магнитном поле или изменения самого магнитного поля. Возникающая при этом ЭДС называется <b>ЭДС индукции</b>.</p>
+<h3>Опыты Фарадея</h3>
+<p><b>Опыт 1.</b> Соленоид замыкают на гальванометр. Внутрь соленоида вдвигают или выдвигают постоянный магнит. В момент движения магнита стрелка гальванометра отклоняется, что свидетельствует… <span class="note">(на этом запись в тетради обрывается)</span></p>
+</div>
+
+<!-- ================= ПРАКТИКА ================= -->
+<div class="lec">
+<div class="part">ПРАКТИКА</div>
+<p style="text-align:center;color:#555">Практические занятия: задачи и решения</p>
+<p class="note" style="text-align:center">Условия, данные и решения – как в тетради. Где решения или численного ответа в тетради нет, они добавлены и помечены «добавлено».</p>
+</div>
+
+<!-- ============ ПРАКТИКА 1 ============ -->
+<div class="lec">
+<div class="lh pr"><div class="meta">ПРАКТИКА 1 <span>11.09.2026</span></div><h1>Напряжённость, поток, ёмкость батареи</h1></div>
+
+<h2>Задача 1</h2>
+<p>Два одинаковых заряда находятся в воздухе на расстоянии 0,1 м друг от друга. Напряжённость поля в точке, удалённой на 0,06 м от одного и 0,08 м от другого заряда, равна 10 кВ/м. Определить потенциал поля в этой точке и значение зарядов.</p>
+<div class="add"><b>Решение (добавлено – в тетради его нет).</b> Так как 0,06² + 0,08² = 0,1², векторы Ē₁ и Ē₂ в этой точке перпендикулярны:
+<span class="f">E = kq·√(1/r₁⁴ + 1/r₂⁴) &nbsp;⇒&nbsp; q = E / (k·√(1/r₁⁴ + 1/r₂⁴)) = 10⁴ / (9·10⁹·318,7) ≈ 3,5·10⁻⁹ Кл</span>
+<span class="f">φ = kq·(1/r₁ + 1/r₂) = 9·10⁹·3,5·10⁻⁹·(16,7 + 12,5) ≈ 916 В</span>
+<b>Ответ:</b> q ≈ 3,5 нКл; φ ≈ 0,92 кВ.</div>
+
+<h2>Задача 2</h2>
+<p>Электрическое поле создаётся тонкой бесконечной нитью, равномерно заряженной с линейной плотностью заряда 10⁻¹⁰ Кл/м. Определить поток вектора напряжённости через цилиндрическую поверхность длиной 2 м, ось которой совпадает с нитью.</p>
+<p><b>Дано:</b> λ = 10⁻¹⁰ Кл/м (линейная плотность заряда нити); l = 2 м (длина цилиндрической поверхности); ε₀ ≈ 8,85·10⁻¹² Ф/м. &nbsp;<b>Найти:</b> ΦE.</p>
+<p><b>Решение.</b> По теореме Гаусса поток вектора напряжённости через замкнутую поверхность равен отношению заряда внутри этой поверхности к электрической постоянной:</p>
+<span class="f">ΦE = Qвнутр / ε₀</span>
+<p>Внутри цилиндрической поверхности длиной l находится часть нити с зарядом Qвнутр = λl. Тогда поток:</p>
+<span class="f">ΦE = λl/ε₀ = 10⁻¹⁰·2 / (8,85·10⁻¹²) ≈ 22,6 В·м</span>
+
+<h2>Задача 3</h2>
+<p>Вычислить ёмкость батареи, состоящей из трёх конденсаторов ёмкостью 1 мкФ каждый, при всех возможных случаях их соединения: параллельном и последовательном.</p>
+<p><b>При параллельном соединении</b> ёмкости складываются:</p>
+<span class="f">Cпар = C₁ + C₂ + C₃ = 3C = 3·1 мкФ = 3 мкФ</span>
+<p><b>При последовательном соединении</b> складываются обратные величины:</p>
+<span class="f">1/Cпосл = 1/C + 1/C + 1/C = 3/C &nbsp;⇒&nbsp; Cпосл = C/3 = 1 мкФ/3 ≈ 0,333 мкФ</span>
+</div>
+
+<!-- ============ ПРАКТИКА 2 ============ -->
+<div class="lec">
+<div class="lh pr"><div class="meta">ПРАКТИКА 2 <span>25.09.2026</span></div><h1>Поле двух плоскостей. Движение электрона в поле</h1></div>
+
+<h2>Задача 1</h2>
+<p>Пространство между двумя параллельными плоскостями с поверхностными плотностями зарядов +5·10⁻⁸ и −9·10⁻⁸ Кл/м² заполнено стеклом. Определить напряжённость поля: а) между плоскостями; б) вне плоскостей.</p>
+<p><b>Дано:</b> σ₁ = +5·10⁻⁸ Кл/м²; σ₂ = −9·10⁻⁸ Кл/м²; ε = 7 (диэлектрическая проницаемость стекла); ε₀ = 8,85·10⁻¹² Ф/м. &nbsp;<b>Найти:</b> Eмежду, Eвне.</p>
+<p><b>Решение.</b> Напряжённость поля одной бесконечной заряженной плоскости в диэлектрике:</p>
+<span class="f">E = |σ| / (2ε₀ε)</span>
+<p>По принципу суперпозиции результирующее поле Ē = Ē₁ + Ē₂.</p>
+<p><b>Между плоскостями</b> векторы сонаправлены, поэтому их модули складываются:</p>
+<span class="f">E = (|σ₁| + |σ₂|)/(2ε₀ε) = (5·10⁻⁸ + 9·10⁻⁸)/(2·8,85·10⁻¹²·7) = 14·10⁻⁸/(123,9·10⁻¹²) ≈ 1130 В/м ≈ 1,13 кВ/м</span>
+<p><b>Вне плоскостей</b> (воздух, ε = 1) векторы направлены навстречу друг другу:</p>
+<span class="f">E = |E₂ − E₁| = (|σ₂| − |σ₁|)/(2ε₀) = (9·10⁻⁸ − 5·10⁻⁸)/(2·8,85·10⁻¹²) = 4·10⁻⁸/(17,7·10⁻¹²) ≈ 2260 В/м ≈ 2,26 кВ/м</span>
+<p><b>Ответ:</b> между плоскостями ≈ 1,13 кВ/м; вне плоскостей ≈ 2,26 кВ/м.</p>
+
+<h2>Задача 2</h2>
+<p>Электрон движется по направлению силовых линий однородного поля напряжённостью 2,4 В/м. Какое расстояние он пролетит в вакууме до полной остановки, если его начальная скорость 2·10⁶ м/с? Сколько времени будет длиться полёт?</p>
+<p><b>Дано:</b> E = 2,4 В/м; v₀ = 2·10⁶ м/с; v = 0; e ≈ 1,6·10⁻¹⁹ Кл; m ≈ 9,11·10⁻³¹ кг. &nbsp;<b>Найти:</b> s, t.</p>
+<p><b>Решение.</b> На электрон действует сила поля F̄ = qĒ = −eĒ, направленная против движения, поэтому движение равнозамедленное с ускорением:</p>
+<span class="f">a = F/m = eE/m = 1,6·10⁻¹⁹·2,4 / (9,11·10⁻³¹) = 3,84·10⁻¹⁹ / (9,11·10⁻³¹) ≈ 4,215·10¹¹ м/с²</span>
+<p>Время полёта до полной остановки:</p>
+<span class="f">t = v₀/a = mv₀/(eE) = 2·10⁶ / (4,215·10¹¹) ≈ 4,75·10⁻⁶ с</span>
+<p>Расстояние до остановки (работа поля равна изменению кинетической энергии):</p>
+<span class="f">A = ΔEк ⇒ eEs = mv₀²/2 ⇒ s = mv₀²/(2eE) = (v₀/2)·t = (2·10⁶/2)·4,75·10⁻⁶ ≈ 4,75 м</span>
+<p><b>Ответ:</b> s ≈ 4,75 м; t ≈ 4,75 мкс.</p>
+</div>
+
+<!-- ============ ПРАКТИКА 3 ============ -->
+<div class="lec">
+<div class="lh pr"><div class="meta">ПРАКТИКА 3 <span>12.10.2026</span></div><h1>Формулы напряжённости. Заряженный шарик у плоскости</h1></div>
+
+<h2>Напряжённость: основные формулы</h2>
+<ol>
+  <li><b>Определение:</b> Ē = F̄/q; [E] = Н/Кл = В/м. Вектор Ē направлен от положительного заряда и к отрицательному.
+    <span class="f">Fкл = k·|q₁|·|q₂|/r² = |q₁|·|q₂|/(4πε₀r²), &nbsp;ε₀ = 8,85·10⁻¹² Ф/м</span></li>
+  <li><b>Поле точечного заряда:</b>
+    <span class="f">E = q₁q₀/(4πε₀·q₀·r²) = q₁/(4πε₀r²) &nbsp;[В/м]</span></li>
+  <li><b>Поле заряженной плоскости</b> (одна плоскость):
+    <span class="f">Eпл = σ/(2ε₀ε); &nbsp;для двух разноимённых плоскостей между ними E = σ/(ε₀ε)</span>
+    ε – диэлектрическая проницаемость среды: εвоздуха = 1, у остальных сред ε &gt; 1.<br>
+    σ – поверхностная плотность заряда: σ = q/S [Кл/м²].</li>
+  <li><b>Поле заряженной нити:</b>
+    <span class="f">Eн = τ/(2πε₀εa)</span>
+    τ – линейная плотность заряда: τ = q/l [Кл/м]; a – расстояние до нити.</li>
+  <li><b>Поле заряженного шара</b> (r ≥ Rш, r – от центра шара):
+    <span class="f">Eш = qш/(4πε₀εr²)</span></li>
+</ol>
+
+<h2>Задача 9.30</h2>
+<p class="note">Условие в тетради не записано; по данным: шарик массой m с зарядом q висит на нити у вертикальной заряженной плоскости, сила натяжения нити T. Найти поверхностную плотность заряда плоскости σ.</p>
+<p><b>Дано:</b> m = 0,4 мг = 0,4·10⁻⁶ кг; q = 667 пКл = 667·10⁻¹² Кл; T = 0,49 мН = 0,49·10⁻³ Н. &nbsp;<b>Найти:</b> σ.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="260" height="210" viewBox="0 0 260 210"><line x1="60" y1="10" x2="60" y2="190" stroke="#c0392b" stroke-width="3"/><text x="48" y="25" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><text x="48" y="47" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><text x="48" y="69" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><text x="48" y="91" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><text x="48" y="113" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><text x="48" y="135" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><text x="48" y="157" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><text x="48" y="179" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><line x1="60" y1="25" x2="130" y2="140" stroke="#222" stroke-width="1.4"/><path d="M 60,60 A 35,35 0 0 0 78,55" fill="none" stroke="#222"/><text x="75" y="75" font-family="DejaVu Sans, Arial" font-size="12" fill="#222" text-anchor="middle" font-weight="normal" font-style="italic">α</text><line x1="60" y1="25" x2="60" y2="25" stroke="#222" stroke-width="1.8"/><circle cx="130" cy="140" r="9" fill="#fff" stroke="#c0392b" stroke-width="2"/><text x="130" y="144" font-family="DejaVu Sans, Arial" font-size="11" fill="#c0392b" text-anchor="middle" font-weight="bold">+</text><line x1="130" y1="140" x2="104.2" y2="97.8" stroke="#1f4e9c" stroke-width="2"/><polygon points="100,91 101.1,99.7 107.2,95.9" fill="#1f4e9c"/><text x="96" y="105" font-family="DejaVu Sans, Arial" font-size="14" fill="#1f4e9c" text-anchor="middle" font-weight="normal">T̄</text><line x1="130" y1="149" x2="130.0" y2="192.0" stroke="#222" stroke-width="2"/><polygon points="130,200 133.6,192.0 126.4,192.0" fill="#222"/><text x="144" y="198" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="start" font-weight="normal">mḡ</text><line x1="139" y1="140" x2="192.0" y2="140.0" stroke="#0b5d3b" stroke-width="2"/><polygon points="200,140 192.0,136.4 192.0,143.6" fill="#0b5d3b"/><text x="198" y="132" font-family="DejaVu Sans, Arial" font-size="13" fill="#0b5d3b" text-anchor="middle" font-weight="normal">F̄эл</text></svg><div class="cap">Рис. 22. Задача 9.30: силы, действующие на шарик у заряженной плоскости</div></div>
+<p><b>Решение.</b> Шарик в равновесии: m·ḡ + F̄эл + T̄ = 0. Проекции (прилежащий к α катет – cos, противолежащий – sin):</p>
+<span class="f">x: Fэл − T·sin α = 0; &nbsp;&nbsp; y: T·cos α − mg = 0</span>
+<p>Сила со стороны плоскости: Eпл = Fэл/q = σ/(2ε₀ε), то есть Fэл = qσ/(2ε₀ε). Из проекций Fэл = √(T² − (mg)²):</p>
+<span class="f">qσ/(2ε₀ε) = √(T² − (mg)²) &nbsp;⇒&nbsp; σ = 2ε₀ε·√(T² − (mg)²) / q</span>
+<div class="add"><b>Численный ответ (добавлено):</b> mg = 3,9·10⁻⁶ Н ≪ T, поэтому √(T² − (mg)²) ≈ 4,9·10⁻⁴ Н;
+σ = 2·8,85·10⁻¹²·4,9·10⁻⁴ / (667·10⁻¹²) ≈ 1,3·10⁻⁵ Кл/м² = 13 мкКл/м².</div>
+
+<h2>Задача 2</h2>
+<p class="note">Условие в тетради не записано; по данным: заряженная нить с линейной плотностью τ находится в поле заряженной плоскости с плотностью σ. Найти силу, действующую на нить.</p>
+<p><b>Дано:</b> τ = 3 мкКл/м; σ = 20 мкКл/м² [?]. &nbsp;<b>Найти:</b> F.</p>
+<span class="f">Eпл = Fэл/q = Fэл/(τl) = σ/(2ε₀ε) &nbsp;⇒&nbsp; Fэл = στl/(2ε₀ε)</span>
+<div class="add"><b>Численно на 1 м длины (добавлено):</b> F/l = στ/(2ε₀) = 20·10⁻⁶·3·10⁻⁶ / (2·8,85·10⁻¹²) ≈ 3,4 Н/м.</div>
+</div>
+
+<!-- ============ ПРАКТИКА 4 ============ -->
+<div class="lec">
+<div class="lh pr"><div class="meta">ПРАКТИКА 4 <span>23.10.2026</span></div><h1>Поле заряженных нитей. Поток через замкнутую поверхность</h1></div>
+
+<h3>Условия задач</h3>
+<ol>
+  <li>Две бесконечно длинные равномерно заряженные нити с линейной плотностью заряда 6·10⁻⁵ Кл/м расположены на расстоянии 0,2 м друг от друга. Найти напряжённость электрического поля в точке, удалённой на 0,2 м от каждой нити.</li>
+  <li>Определить поток вектора напряжённости электрического поля сквозь замкнутую шаровую поверхность, внутри которой находятся три точечных заряда: +2, −3 и +5 мкКл. Рассмотреть случаи, когда система зарядов находится в вакууме и в воде.</li>
+  <li>Электрическое поле создаётся тонкой бесконечно длинной нитью, равномерно заряженной с линейной плотностью 10⁻¹⁰ Кл/м. Определить поток вектора напряжённости через цилиндрическую поверхность длиной 2 м, ось которой совпадает с нитью. <span class="note">(та же задача, что задача 2 практики 1)</span></li>
+</ol>
+
+<h2>Задача 1</h2>
+<p><b>Дано:</b> λ = 6·10⁻⁵ Кл/м; d = 0,2 м (расстояние между нитями); r = 0,2 м (расстояние от точки до каждой нити). &nbsp;<b>Найти:</b> E.</p>
+<p><b>Решение.</b> Напряжённость поля одной заряженной нити:</p>
+<span class="f">E₁ = λ/(2πε₀r) = 6·10⁻⁵ / (2π·8,85·10⁻¹²·0,2) = 6·10⁻⁵ / (11,1212·10⁻¹²) ≈ 5,4·10⁶ В/м</span>
+<p>Точка и нити образуют равносторонний треугольник, угол между векторами Ē₁ и Ē₂ равен 60°:</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200"><line x1="120" y1="170" x2="240" y2="170" stroke="#777" stroke-width="1" stroke-dasharray="4,3"/><line x1="120" y1="170" x2="180" y2="66" stroke="#777" stroke-width="1" stroke-dasharray="4,3"/><line x1="240" y1="170" x2="180" y2="66" stroke="#777" stroke-width="1" stroke-dasharray="4,3"/><circle cx="120" cy="170" r="7" fill="white" stroke="#c0392b" stroke-width="2"/><circle cx="120" cy="170" r="2.2" fill="#c0392b"/><circle cx="240" cy="170" r="7" fill="white" stroke="#c0392b" stroke-width="2"/><circle cx="240" cy="170" r="2.2" fill="#c0392b"/><text x="180" y="190" font-family="DejaVu Sans, Arial" font-size="11" fill="#777" text-anchor="middle" font-weight="normal">d = 0,2 м</text><line x1="180" y1="66" x2="211.0" y2="12.3" stroke="#1f4e9c" stroke-width="2"/><polygon points="214.9805717442704,5.3670089765979725 207.9,10.5 214.1,14.1" fill="#1f4e9c"/><text x="218.9805717442704" y="1.3670089765979725" font-family="DejaVu Sans, Arial" font-size="13" fill="#1f4e9c" text-anchor="start" font-weight="normal">Ē₁</text><line x1="180" y1="66" x2="149.0" y2="12.3" stroke="#1f4e9c" stroke-width="2"/><polygon points="145.0194282557296,5.3670089765979725 145.9,14.1 152.1,10.5" fill="#1f4e9c"/><text x="141.0194282557296" y="1.3670089765979725" font-family="DejaVu Sans, Arial" font-size="13" fill="#1f4e9c" text-anchor="end" font-weight="normal">Ē₂</text><line x1="180" y1="66" x2="180.0" y2="20.0" stroke="#0b5d3b" stroke-width="2.6"/><polygon points="180,11 175.9,20.0 184.1,20.0" fill="#0b5d3b"/><text x="188" y="16" font-family="DejaVu Sans, Arial" font-size="15" fill="#0b5d3b" text-anchor="start" font-weight="normal">Ē</text><text x="150" y="130" font-family="DejaVu Sans, Arial" font-size="10" fill="#777" text-anchor="middle" font-weight="normal">0,2 м</text><text x="213" y="130" font-family="DejaVu Sans, Arial" font-size="10" fill="#777" text-anchor="middle" font-weight="normal">0,2 м</text></svg><div class="cap">Рис. 23. Две нити (вид с торца) и точка на равном расстоянии: угол между Ē₁ и Ē₂ – 60°</div></div>
+<span class="f">E = √(E₁² + E₂² + 2E₁E₂·cos 60°) = E₁·√3 = 5,4·10⁶·√3 ≈ 9,35·10⁶ В/м</span>
+
+<h2>Задача 2</h2>
+<p><b>Дано:</b> q₁ = +2 мкКл; q₂ = −3 мкКл; q₃ = +5 мкКл. &nbsp;<b>Найти:</b> ΦE.</p>
+<span class="f">qсум = q₁ + q₂ + q₃ = 2 − 3 + 5 = 4 мкКл = 4·10⁻⁶ Кл</span>
+<p><b>Случай 1 – система зарядов в вакууме:</b></p>
+<span class="f">ΦE = qсум/ε₀ = 4·10⁻⁶ / (8,85·10⁻¹²) ≈ 4,52·10⁵ Н·м²/Кл</span>
+<p><b>Случай 2 – система зарядов в воде (ε = 81):</b></p>
+<span class="f">ΦE = qсум/(ε₀ε) = 4·10⁻⁶ / (8,85·10⁻¹²·81) ≈ 5,58·10³ Н·м²/Кл</span>
+</div>
+
+<!-- ============ ПРАКТИКА 5 ============ -->
+<div class="lec">
+<div class="lh pr"><div class="meta">ПРАКТИКА 5 <span>06.11.2026</span></div><h1>Электростатика: задачи по разделам</h1></div>
+
+<h2>1. Закон Кулона и напряжённость электростатического поля</h2>
+<p>Два шарика одинаковых радиусов и масс подвешены на нитях одинаковой длины так, что их поверхности соприкасаются. После сообщения шарикам заряда q₀ = 0,4 мкКл они оттолкнулись друг от друга и разошлись на угол 2α = 60°. Найти массу каждого шарика, если расстояние от центра шарика до точки подвеса l = 20 см.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="400" height="250" viewBox="0 0 400 250"><line x1="150" y1="18" x2="250" y2="18" stroke="#222" stroke-width="2"/><line x1="200" y1="18" x2="125.00000000000001" y2="147.9038105676658" stroke="#222" stroke-width="1.4"/><line x1="200" y1="18" x2="275.0" y2="147.9038105676658" stroke="#222" stroke-width="1.4"/><line x1="200" y1="18" x2="200" y2="158" stroke="#777" stroke-width="1" stroke-dasharray="4,3"/><path d="M 180,53 A 40,40 0 0 0 220,53" fill="none" stroke="#222"/><text x="200" y="76" font-family="DejaVu Sans, Arial" font-size="12" fill="#222" text-anchor="middle" font-weight="normal" font-style="italic">2α</text><line x1="125.00000000000001" y1="147.9038105676658" x2="275.0" y2="147.9038105676658" stroke="#777" stroke-width="1" stroke-dasharray="4,3"/><text x="200" y="163.9038105676658" font-family="DejaVu Sans, Arial" font-size="13" fill="#777" text-anchor="middle" font-weight="normal" font-style="italic">r</text><circle cx="125" cy="148" r="10" fill="white" stroke="#c0392b" stroke-width="2"/><circle cx="275" cy="148" r="10" fill="white" stroke="#c0392b" stroke-width="2"/><line x1="285.0" y1="147.9038105676658" x2="337.0" y2="147.9" stroke="#0b5d3b" stroke-width="2"/><polygon points="345.0,147.9038105676658 337.0,144.3 337.0,151.5" fill="#0b5d3b"/><text x="343.0" y="139.9038105676658" font-family="DejaVu Sans, Arial" font-size="14" fill="#0b5d3b" text-anchor="middle" font-weight="normal">F̄</text><line x1="275.0" y1="157.9038105676658" x2="275.0" y2="199.9" stroke="#222" stroke-width="2"/><polygon points="275.0,207.9038105676658 278.6,199.9 271.4,199.9" fill="#222"/><text x="287.0" y="205.9038105676658" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="start" font-weight="normal">mḡ</text><line x1="270.0" y1="138.9038105676658" x2="250.0" y2="104.3" stroke="#1f4e9c" stroke-width="2"/><polygon points="246.0,97.33459118601274 246.9,106.1 253.1,102.5" fill="#1f4e9c"/><text x="235.0" y="102.9038105676658" font-family="DejaVu Sans, Arial" font-size="14" fill="#1f4e9c" text-anchor="middle" font-weight="normal">T̄</text><text x="148" y="98" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="middle" font-weight="normal" font-style="italic">l</text></svg><div class="cap">Рис. 24. Два заряженных шарика на нитях: силы F̄, T̄ и mḡ</div></div>
+<p><b>Решение.</b> На каждый шарик действуют три силы: сила тяжести mḡ, сила натяжения нити T̄ и сила электростатического отталкивания F̄. Условие равновесия:</p>
+<span class="f">F̄ + T̄ + mḡ = 0; &nbsp;&nbsp; x: F − T·sin α = 0; &nbsp;&nbsp; y: T·cos α − mg = 0</span>
+<span class="f">T = F/sin α = mg/cos α &nbsp;⇒&nbsp; F = mg·tg α</span>
+<p>Расстояние между шариками: r/2 = l·sin α, r = 2l·sin α. По закону сохранения заряда заряд распределился поровну: q = q₀/2 на каждом шарике.</p>
+<span class="f">F = q²/(4πε₀r²) &nbsp;⇒&nbsp; mg·tg α = q²/(4πε₀·4l²sin²α) = q²/(16πε₀l²sin²α)</span>
+<span class="f">m = q₀² / (4·16·g·tg α·sin²α·πε₀l²) = 0,4·0,4·10⁻¹² / (4·16·10·0,2·0,2·3,14·8,85·10⁻¹²·tg 30°·sin² 30°)</span>
+<div class="add">В тетради результат записан как «= 15,6». При подстановке получается <b>m ≈ 1,56·10⁻³ кг ≈ 1,6 г</b> – проверьте запись (добавлено).</div>
+
+<h2>2. Потенциал электростатического поля и работа по перемещению заряда</h2>
+<p>Найти потенциал φ точки поля на расстоянии r = 10 см от центра заряженного шара радиусом R = 1 см, если: а) задана поверхностная плотность заряда на шаре σ = 0,1 мкКл/м²; б) задан потенциал шара φш = 300 В.</p>
+<span class="f">φ = q/(4πε₀r)</span>
+<p><b>а)</b> Так как q = σS = σ·4πR², то</p>
+<span class="f">φ = σ·4πR²/(4πε₀εr) = σR²/(ε₀εr) = 0,1·10⁻⁶·10⁻⁴ / (8,85·10⁻¹²·10⁻¹) ≈ 11,3 В</span>
+<p><b>б)</b> Потенциал шара φш = q/(4πε₀R), откуда q = φш·4πε₀R. Тогда</p>
+<span class="f">φ = q/(4πε₀r) = (R/r)·φш = (1/10)·300 = 30 В</span>
+
+<h2>3. Электрические поля заряженных тел различной конфигурации</h2>
+<p>Металлический шар диаметром d заряжен с поверхностной плотностью заряда σ. Найти потенциал φ шара, если он окружён заземлённой проводящей сферой диаметром D, имеющей общий с шаром центр.</p>
+<p>Заряд шара: q = σS = σπd².</p>
+<span class="f">φ₁ = q/(4πε₀r) = σπd²/(4πε₀·d/2) = σd/(2ε₀) &nbsp;·&nbsp; −φ₂ = −q/(4πε₀·D/2) = −σd²/(2ε₀D)</span>
+<span class="f">φ = φ₁ + (−φ₂) = σd/(2ε₀) − σd²/(2ε₀D) = (σd/2ε₀)·(1 − d/D)</span>
+
+<h2>4. Движение заряженных частиц в электрическом поле</h2>
+<p>В однородном электрическом поле напряжённостью E = 2 кВ/см переместили заряд q = −20 нКл в направлении силовой линии на расстояние d = 10 см. Найти работу поля A, изменение потенциальной энергии и напряжение.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="420" height="135" viewBox="0 0 420 135"><line x1="20" y1="25" x2="393.0" y2="25.0" stroke="#9aa" stroke-width="1.2"/><polygon points="400,25 393.0,21.9 393.0,28.1" fill="#9aa"/><line x1="20" y1="60" x2="393.0" y2="60.0" stroke="#9aa" stroke-width="1.2"/><polygon points="400,60 393.0,56.9 393.0,63.1" fill="#9aa"/><line x1="20" y1="95" x2="393.0" y2="95.0" stroke="#9aa" stroke-width="1.2"/><polygon points="400,95 393.0,91.8 393.0,98.2" fill="#9aa"/><text x="392" y="16" font-family="DejaVu Sans, Arial" font-size="15" fill="#0b5d3b" text-anchor="middle" font-weight="normal">Ē</text><circle cx="110" cy="60" r="11" fill="white" stroke="#1f4e9c" stroke-width="2"/><line x1="105" y1="60" x2="115" y2="60" stroke="#1f4e9c" stroke-width="2"/><text x="110" y="85" font-family="DejaVu Sans, Arial" font-size="11" fill="#1f4e9c" text-anchor="middle" font-weight="normal">q < 0</text><line x1="99" y1="45" x2="58.0" y2="45.0" stroke="#c0392b" stroke-width="2"/><polygon points="50,45 58.0,48.6 58.0,41.4" fill="#c0392b"/><text x="60" y="38" font-family="DejaVu Sans, Arial" font-size="13" fill="#c0392b" text-anchor="middle" font-weight="normal">F̄</text><line x1="110" y1="112" x2="290" y2="112" stroke="#222" stroke-width="1.2"/><polygon points="110.0,112.0 116.0,114.7 116.0,109.3" fill="#222"/><polygon points="290.0,112.0 284.0,109.3 284.0,114.7" fill="#222"/><text x="200" y="128" font-family="DejaVu Sans, Arial" font-size="11" fill="#222" text-anchor="middle" font-weight="normal">d (перемещение вдоль Ē)</text><circle cx="290" cy="60" r="11" fill="none" stroke="#1f4e9c" stroke-width="1.5" stroke-dasharray="3,2"/></svg><div class="cap">Рис. 25. Отрицательный заряд перемещают вдоль силовой линии: сила поля направлена против Ē</div></div>
+<span class="f">A = F·d·cos α = qEd; &nbsp;&nbsp; A = −ΔWп ⇒ ΔWп = −A</span>
+<span class="f">A = −2·10⁻⁸·2·10⁵·0,1 = −4·10⁻⁴ Дж; &nbsp;&nbsp; ΔWп = 4·10⁻⁴ Дж</span>
+<span class="f">A = qU ⇒ U = A/q = −4·10⁻⁴ / (−2·10⁻⁸) = 2·10⁴ В</span>
+
+<h2>5. Диэлектрики в электрическом поле</h2>
+<p>Между пластинами плоского конденсатора помещена стеклянная пластинка (ε = 6). Какое давление p испытывает эта пластинка при напряжённости поля E = 1 МВ/м?</p>
+<span class="f">p = F/S; &nbsp; F = εε₀E²S/2 &nbsp;⇒&nbsp; p = εε₀E²/2 = 6·8,85·10⁻¹²·10⁶·10⁶ / 2 ≈ 26,5 Па</span>
+</div>
+
+<!-- ============ ПРАКТИКА 6 ============ -->
+<div class="lec">
+<div class="lh pr"><div class="meta">ПРАКТИКА 6 <span>20.11.2026</span></div><h1>Постоянный электрический ток</h1></div>
+
+<h2>Основные формулы</h2>
+<ol>
+  <li>Сила тока: <span class="f">I = q/t; &nbsp;[А] = [Кл/с]</span></li>
+  <li>Плотность тока: <span class="f">j = I/S; &nbsp;[А/м²]</span></li>
+  <li>Закон Ома для однородного участка цепи: <span class="f">I = U/R = (φ₁ − φ₂)/R₁₂</span></li>
+  <li>Сопротивление проводника: <span class="f">R = ρl/S; &nbsp;[ρ] = Ом·м</span></li>
+  <li>Последовательное соединение: <span class="f">Rпосл = ΣR = R₁ + R₂ + R₃</span></li>
+  <li>Параллельное соединение: <span class="f">1/Rпар = 1/R₁ + 1/R₂ + …</span></li>
+  <li>Обобщённый закон Ома (ε – электродвижущая сила на участке): <span class="f">I = (φ₁ − φ₂ + ε₁₂)/(R₁₂ + r)</span></li>
+  <li>Закон Ома для замкнутой цепи: <span class="f">I = ε/(R + r)</span></li>
+</ol>
+
+<h2>Задача</h2>
+<p class="note">Условие в тетради не записано; по схеме: источник ЭДС с амперметром, к нему подключены последовательно резисторы R₁ и R₂ и параллельно им вольтметр сопротивлением Rv. Найти показания амперметра и вольтметра.</p>
+<p><b>Дано:</b> ε = 110 В; R₁ = 400 Ом; R₂ = 600 Ом; Rv = 1 кОм. &nbsp;<b>Найти:</b> Iа, U.</p>
+<div class="figure"><svg xmlns="http://www.w3.org/2000/svg" width="430" height="210" viewBox="0 0 430 210"><line x1="40" y1="30" x2="40" y2="170" stroke="#222" stroke-width="1.8"/><line x1="380" y1="30" x2="380" y2="170" stroke="#222" stroke-width="1.8"/><line x1="40" y1="30" x2="175" y2="30" stroke="#222" stroke-width="1.8"/><line x1="185" y1="30" x2="260" y2="30" stroke="#222" stroke-width="1.8"/><line x1="290" y1="30" x2="380" y2="30" stroke="#222" stroke-width="1.8"/><line x1="175" y1="14" x2="175" y2="46" stroke="#222" stroke-width="2.2"/><line x1="185" y1="21" x2="185" y2="39" stroke="#222" stroke-width="4"/><text x="180" y="8" font-family="DejaVu Sans, Arial" font-size="12" fill="#222" text-anchor="middle" font-weight="normal">ε, r</text><circle cx="275" cy="30" r="15" fill="white" stroke="#222" stroke-width="1.8"/><text x="275" y="35" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">A</text><line x1="40" y1="100" x2="100" y2="100" stroke="#222" stroke-width="1.8"/><rect x="100" y="88" width="70" height="24" fill="white" stroke="#222" stroke-width="1.8"/><text x="135" y="105" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">R₁</text><line x1="170" y1="100" x2="230" y2="100" stroke="#222" stroke-width="1.8"/><rect x="230" y="88" width="70" height="24" fill="white" stroke="#222" stroke-width="1.8"/><text x="265" y="105" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="middle" font-weight="normal">R₂</text><line x1="300" y1="100" x2="380" y2="100" stroke="#222" stroke-width="1.8"/><line x1="40" y1="170" x2="195" y2="170" stroke="#222" stroke-width="1.8"/><circle cx="210" cy="170" r="15" fill="white" stroke="#222" stroke-width="1.8"/><text x="210" y="175" font-family="DejaVu Sans, Arial" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">V</text><line x1="225" y1="170" x2="380" y2="170" stroke="#222" stroke-width="1.8"/><circle cx="40" cy="100" r="3.5" fill="#222"/><circle cx="380" cy="100" r="3.5" fill="#222"/><text x="388" y="104" font-family="DejaVu Sans, Arial" font-size="11" fill="#777" text-anchor="start" font-weight="normal">узел</text><text x="210" y="200" font-family="DejaVu Sans, Arial" font-size="11" fill="#777" text-anchor="middle" font-weight="normal">Rv = 1 кОм</text></svg><div class="cap">Рис. 26. Схема: источник с амперметром, резисторы R₁ и R₂, вольтметр параллельно им</div></div>
+<p><b>Решение.</b> ЭДС есть только на одном участке, поэтому решаем через закон Ома для полной цепи. Общее сопротивление (R₁ + R₂ параллельно с вольтметром):</p>
+<span class="f">Rсум = (R₁ + R₂)·Rv / (R₁ + R₂ + Rv)</span>
+<span class="f">Iа = ε/Rсум = ε·(R₁ + R₂ + Rv) / ((R₁ + R₂)·Rv) = 0,22 А</span>
+<p>Для узла: Iа − I₁₂ − Iv = 0 ⇒ Iа = I₁₂ + Iv. Напряжения на параллельных участках одинаковы: Uv = U₁₂, то есть Iv·Rv = I₁₂·(R₁ + R₂). Так как R₁₂ = R₁ + R₂ = Rv, то Iv = I₁₂ = Iа/2.</p>
+<span class="f">U = Iv·Rv = (Iа/2)·Rv = 0,11·1000 = 110 В</span>
+<p><b>Ответ:</b> Iа = 0,22 А; U = 110 В.</p>
+</div>
+
+<!-- ============ ПРАКТИКА 7 ============ -->
+<div class="lec">
+<div class="lh pr"><div class="meta">ПРАКТИКА 7 <span>04.12.2026</span></div><h1>Задачи № 20–24: энергия поля, ток, джоулева теплота</h1></div>
+<p class="note">Дата в тетради похожа на «4.11.26», но запись идёт после 20.11, поэтому стоит 04.12.2026. Условия задач в тетради не записаны – только «Дано».</p>
+
+<h2>№ 20. Объёмная плотность энергии поля заряженного шара</h2>
+<p><b>Дано:</b> h = 2 см = 0,02 м (расстояние от поверхности шара); R = 1 см = 0,01 м; σ = 16,7 мкКл/м² = 16,7·10⁻⁶ Кл/м²; ε = 1; ε₀ ≈ 8,85·10⁻¹² Ф/м. &nbsp;<b>Найти:</b> w.</p>
+<ol>
+  <li>Расстояние от центра шара до искомой точки: <span class="f">r = R + h = 0,01 + 0,02 = 0,03 м</span></li>
+  <li>Заряд шара через поверхностную плотность: <span class="f">q = σ·Sшара = σ·4πR²</span></li>
+  <li>Напряжённость поля шара на расстоянии r: <span class="f">E = q/(4πε₀εr²) = σ·4πR²/(4πε₀εr²) = σR²/(ε₀εr²)</span></li>
+  <li>Объёмная плотность энергии электрического поля:
+    <span class="f">w = ε₀εE²/2 = (ε₀ε/2)·(σR²/(ε₀εr²))² = σ²R⁴/(2ε₀εr⁴)</span>
+    <span class="f">w = (16,7·10⁻⁶)²·(0,01)⁴ / (2·8,85·10⁻¹²·1·(0,03)⁴) = 278,89/1433,7 ≈ 0,19 Дж/м³</span></li>
+</ol>
+
+<h2>№ 21. Заряд при равномерно растущем токе</h2>
+<p><b>Дано:</b> I₀ = 0 А; I = 2 А; t = 5 с. &nbsp;<b>Найти:</b> q.</p>
+<span class="f">Iср = (I₀ + I)/2 = (0 + 2)/2 = 1 А; &nbsp;&nbsp; q = Iср·t = 1·5 = 5 Кл</span>
+
+<h2>№ 22. Плотность тока</h2>
+<p><b>Дано:</b> t = 2 с; S = 1,6 мм² = 1,6·10⁻⁶ м²; N = 2·10¹⁹ (число электронов); e = 1,6·10⁻¹⁹ Кл. &nbsp;<b>Найти:</b> j.</p>
+<span class="f">q = N·e = 2·10¹⁹·1,6·10⁻¹⁹ = 3,2 Кл; &nbsp; I = q/t = 3,2/2 = 1,6 А; &nbsp; j = I/S = 1,6/(1,6·10⁻⁶) = 10⁶ А/м²</span>
+<p><b>Ответ:</b> 10⁶ А/м².</p>
+
+<h2>№ 23. Теплота при равномерно убывающем токе</h2>
+<p><b>Дано:</b> R = 100 Ом; I₀ = 10 А; I = 0 А; t = 30 с. &nbsp;<b>Найти:</b> Q.</p>
+<p>Линейный закон убывания тока: I(t) = I₀ − kt, k = 10/30 = 1/3 А/с.</p>
+<span class="f">Q = ∫₀ᵗ I²(t)·R·dt = R·∫₀³⁰ (10 − t/3)² dt = 100·[−(10 − t/3)³]₀³⁰ = 100·(0 − (−10³)) = 100 000 Дж</span>
+<p><b>Ответ:</b> Q = 100 кДж.</p>
+
+<h2>№ 24. Удельная тепловая мощность тока</h2>
+<p><b>Дано:</b> j = 0,1 МА/м² = 0,1·10⁶ А/м² = 10⁵ А/м²; ρ = 1,7·10⁻⁸ Ом·м. &nbsp;<b>Найти:</b> wp.</p>
+<span class="f">wp = ρj² = 1,7·10⁻⁸·(10⁵)² = 1,7·10⁻⁸·10¹⁰ = 170 Вт/м³</span>
+<p><b>Ответ:</b> 170 Вт/м³.</p>
+</div>
+
 
 </body>
 </html>
